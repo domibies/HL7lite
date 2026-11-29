@@ -4,8 +4,8 @@
 <h3 align="center">Simple, Lightweight HL7 v2.x Parsing and Manipulation for .NET</h3>
 
 <p align="center">
-  <a href="https://github.com/domibies/HL7lite/actions/workflows/dotnet.yml">
-    <img src="https://github.com/domibies/HL7lite/actions/workflows/dotnet.yml/badge.svg?branch=master" alt=".NET">
+  <a href="https://github.com/domibies/HL7lite/actions/workflows/ci.yml">
+    <img src="https://github.com/domibies/HL7lite/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI">
   </a>
   <a href="https://codecov.io/gh/domibies/HL7lite">
     <img src="https://codecov.io/gh/domibies/HL7lite/graph/badge.svg" alt="codecov">

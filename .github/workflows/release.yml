@@ -1,0 +1,43 @@
+name: Release
+
+# Publishes to NuGet when a version tag is pushed. The tag must match the package version.
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write   # NuGet trusted publishing (OIDC); no long-lived API key
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+    - name: Setup .NET
+      uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+      with:
+        dotnet-version: 8.0.x
+    - name: Test
+      run: dotnet test --configuration Release
+    - name: Pack
+      run: dotnet pack src/HL7lite.csproj --configuration Release --output ./artifacts
+    - name: Check tag matches package version
+      shell: bash
+      run: |
+        version="${GITHUB_REF_NAME#v}"
+        test -f "artifacts/HL7lite.$version.nupkg" || { echo "Tag $GITHUB_REF_NAME does not match the package version"; ls artifacts; exit 1; }
+    - name: NuGet login
+      id: login
+      uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+      with:
+        user: ${{ secrets.NUGET_USER }}
+    - name: Push
+      run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
