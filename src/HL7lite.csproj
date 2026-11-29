@@ -1,50 +1,50 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-	<PropertyGroup>
-		<Description>
-			Lightweight HL7 2.x library compatible with .Net Standard and .Net Core, strong named
-			https://github.com/domibies/HL7lite
-		</Description>
-		<Copyright>(c) 2024 domibies</Copyright>
-		<Version>2.0.0-rc.1</Version>
-		<TargetFrameworks>netstandard1.3;netstandard1.6;netstandard2.0</TargetFrameworks>
-		<AssemblyName>HL7lite</AssemblyName>
-		<PackageId>HL7lite</PackageId>
-		<PackageTags>hl7;hl7lite;dotnetcore</PackageTags>
-		<RepositoryType>git</RepositoryType>
-		<RepositoryUrl>https://github.com/domibies/HL7lite</RepositoryUrl>
-		<SignAssembly>true</SignAssembly>
-		<AssemblyOriginatorKeyFile>..\HL7lite.snk</AssemblyOriginatorKeyFile>
-		<ReleaseVersion>2.0.0-rc.1</ReleaseVersion>
-		<PackOnBuild>true</PackOnBuild>
-		<SynchReleaseVersion>false</SynchReleaseVersion>
-		<PackageVersion>2.0.0-rc.1</PackageVersion>
-		<Authors>domibies</Authors>
-		<Owners>domibies</Owners>
-		<Summary>Lightweight HL7 2.x library compatible with .Net Standard and .Net Core, strong named</Summary>
-		<Title>HL7lite</Title>
-		<GenerateDocumentationFile>true</GenerateDocumentationFile>
-		<!-- dotnet pack fails on any binary break against the last stable release -->
-		<EnablePackageValidation>true</EnablePackageValidation>
-		<PackageValidationBaselineVersion>1.2.0</PackageValidationBaselineVersion>
-	</PropertyGroup>
+<Project Sdk="Microsoft.NET.Sdk">
 
-	<PropertyGroup>
-		<PackageTags>hl7 dotnetcore hl7-parser hl7-writer dotnet hl7lite</PackageTags>
-		<PackageProjectUrl>https://github.com/domibies/HL7lite</PackageProjectUrl>
-		<PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
-		<RepositoryType>git</RepositoryType>
-		<RepositoryUrl>https://github.com/domibies/HL7lite</RepositoryUrl>
-	</PropertyGroup>
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net462</TargetFrameworks>
+    <AssemblyName>HL7lite</AssemblyName>
+    <RootNamespace>HL7lite</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\HL7lite.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
 
-	<PropertyGroup>
-		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
-		<PackageIcon>hl7lite-logo.png</PackageIcon>
-		<PackageReadmeFile>README.Package.md</PackageReadmeFile>
-	</PropertyGroup>
+  <PropertyGroup Label="Package">
+    <PackageId>HL7lite</PackageId>
+    <Version>2.0.0-rc.1</Version>
+    <Title>HL7lite</Title>
+    <Authors>domibies</Authors>
+    <Copyright>(c) 2024 domibies</Copyright>
+    <Description>Lightweight HL7 2.x parser and writer for .NET Standard 2.0 and .NET Framework 4.6.2+, strong named.</Description>
+    <PackageTags>hl7 hl7-parser hl7-writer hl7lite dotnet netstandard</PackageTags>
+    <PackageProjectUrl>https://github.com/domibies/HL7lite</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/domibies/HL7lite</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+    <PackageIcon>hl7lite-logo.png</PackageIcon>
+    <PackageReadmeFile>README.Package.md</PackageReadmeFile>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+  </PropertyGroup>
 
-	<ItemGroup>
-		<None Include="../LICENSE.txt" Pack="true" PackagePath="$(PackageLicenseFile)" />
-		<None Include="../assets/hl7lite-logo.png" Pack="true" PackagePath="$(PackageIcon)" />
-		<None Include="../README.Package.md" Pack="true" PackagePath="$(PackageReadmeFile)" />
-	</ItemGroup>
+  <PropertyGroup Label="Reproducible build and symbols">
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Compatibility">
+    <!-- dotnet pack fails on any binary break against the last stable release -->
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>1.2.0</PackageValidationBaselineVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../LICENSE.txt" Pack="true" PackagePath="$(PackageLicenseFile)" />
+    <None Include="../assets/hl7lite-logo.png" Pack="true" PackagePath="$(PackageIcon)" />
+    <None Include="../README.Package.md" Pack="true" PackagePath="$(PackageReadmeFile)" />
+  </ItemGroup>
 </Project>
