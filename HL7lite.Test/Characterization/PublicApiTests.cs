@@ -54,7 +54,9 @@ namespace HL7lite.Test.Characterization
                 var bases = new List<string>();
                 if (type.BaseType != null && type.BaseType != typeof(object) && type.BaseType != typeof(ValueType) && type.BaseType != typeof(Enum))
                     bases.Add(Name(type.BaseType));
-                bases.AddRange(type.GetInterfaces().Select(Name).OrderBy(n => n, StringComparer.Ordinal));
+                // Interfaces inherited from the base type differ between runtimes; list only the type's own
+                var inherited = type.BaseType?.GetInterfaces() ?? Type.EmptyTypes;
+                bases.AddRange(type.GetInterfaces().Except(inherited).Select(Name).OrderBy(n => n, StringComparer.Ordinal));
                 lines.Add($"{modifiers}{kind} {typeName}" + (bases.Count > 0 ? " : " + string.Join(", ", bases) : ""));
 
                 const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
