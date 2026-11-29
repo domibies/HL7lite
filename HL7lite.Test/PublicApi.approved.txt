@@ -1,0 +1,403 @@
+HL7lite.Component: property System.Boolean IsSubComponentized { public get; public set; }
+HL7lite.Component: protected override System.Void ProcessValue()
+HL7lite.Component: public .ctor()
+HL7lite.Component: public .ctor(HL7lite.HL7Encoding encoding, System.Boolean isDelimiter = False)
+HL7lite.Component: public .ctor(System.String pValue, HL7lite.HL7Encoding encoding)
+HL7lite.Component: public HL7lite.SubComponent EnsureSubComponent(System.Int32 position)
+HL7lite.Component: public HL7lite.SubComponent SubComponents(System.Int32 position)
+HL7lite.Component: public System.Boolean AddNewSubComponent(HL7lite.SubComponent subComponent, System.Int32 position)
+HL7lite.Component: public System.Collections.Generic.List<HL7lite.SubComponent> SubComponents()
+HL7lite.Component: public override System.String SerializeValue()
+HL7lite.Component: public override System.Void RemoveTrailingDelimiters(HL7lite.MessageElement.RemoveDelimitersOptions options)
+HL7lite.Field: property System.Boolean HasRepetitions { public get; public set; }
+HL7lite.Field: property System.Boolean IsComponentized { public get; public set; }
+HL7lite.Field: property System.Boolean IsDelimiters { public get; public set; }
+HL7lite.Field: protected override System.Void ProcessValue()
+HL7lite.Field: public .ctor()
+HL7lite.Field: public .ctor(HL7lite.HL7Encoding encoding)
+HL7lite.Field: public .ctor(System.String value, HL7lite.HL7Encoding encoding)
+HL7lite.Field: public HL7lite.Component Components(System.Int32 position)
+HL7lite.Field: public HL7lite.Component EnsureComponent(System.Int32 position)
+HL7lite.Field: public HL7lite.Field EnsureRepetition(System.Int32 position = 1)
+HL7lite.Field: public HL7lite.Field Repetitions(System.Int32 repetitionNumber)
+HL7lite.Field: public System.Boolean AddNewComponent(HL7lite.Component com)
+HL7lite.Field: public System.Boolean AddNewComponent(HL7lite.Component component, System.Int32 position)
+HL7lite.Field: public System.Boolean RemoveEmptyTrailingComponents()
+HL7lite.Field: public System.Collections.Generic.List<HL7lite.Component> Components()
+HL7lite.Field: public System.Collections.Generic.List<HL7lite.Field> Repetitions()
+HL7lite.Field: public System.Void RemoveRepetition(System.Int32 repetitionNumber)
+HL7lite.Field: public System.Void RemoveRepetitions()
+HL7lite.Field: public override System.String SerializeValue()
+HL7lite.Field: public override System.Void RemoveTrailingDelimiters(HL7lite.MessageElement.RemoveDelimitersOptions options)
+HL7lite.Fluent.Accessors.ComponentAccessor: property HL7lite.Fluent.Accessors.SubComponentAccessor this[System.Int32 subComponentIndex] { public get; }
+HL7lite.Fluent.Accessors.ComponentAccessor: property System.Boolean Exists { public get; }
+HL7lite.Fluent.Accessors.ComponentAccessor: property System.Boolean HasValue { public get; }
+HL7lite.Fluent.Accessors.ComponentAccessor: property System.Boolean IsEmpty { public get; }
+HL7lite.Fluent.Accessors.ComponentAccessor: property System.Boolean IsNull { public get; }
+HL7lite.Fluent.Accessors.ComponentAccessor: property System.String Raw { public get; }
+HL7lite.Fluent.Accessors.ComponentAccessor: public .ctor(HL7lite.Message message, System.String segmentName, System.Int32 fieldIndex, System.Int32 componentIndex)
+HL7lite.Fluent.Accessors.ComponentAccessor: public .ctor(HL7lite.Message message, System.String segmentName, System.Int32 fieldIndex, System.Int32 componentIndex, System.Int32 repetitionIndex)
+HL7lite.Fluent.Accessors.ComponentAccessor: public .ctor(HL7lite.Message message, System.String segmentName, System.Int32 fieldIndex, System.Int32 componentIndex, System.Int32 repetitionIndex, System.Int32 segmentInstanceIndex)
+HL7lite.Fluent.Accessors.ComponentAccessor: public HL7lite.Fluent.Accessors.SubComponentAccessor SubComponent(System.Int32 subComponentIndex)
+HL7lite.Fluent.Accessors.ComponentAccessor: public HL7lite.Fluent.Mutators.ComponentMutator Set()
+HL7lite.Fluent.Accessors.ComponentAccessor: public HL7lite.Fluent.Mutators.ComponentMutator Set(System.String value)
+HL7lite.Fluent.Accessors.ComponentAccessor: public HL7lite.Fluent.Mutators.ComponentMutator SetIf(System.String value, System.Boolean condition)
+HL7lite.Fluent.Accessors.ComponentAccessor: public HL7lite.Fluent.Mutators.ComponentMutator SetNull()
+HL7lite.Fluent.Accessors.ComponentAccessor: public HL7lite.Fluent.Mutators.ComponentMutator SetRaw(System.String value)
+HL7lite.Fluent.Accessors.ComponentAccessor: public HL7lite.Fluent.Mutators.ComponentMutator SetSubComponents(System.String[] values)
+HL7lite.Fluent.Accessors.ComponentAccessor: public override System.String ToString()
+HL7lite.Fluent.Accessors.FieldAccessor: property HL7lite.Fluent.Accessors.ComponentAccessor this[System.Int32 componentIndex] { public get; }
+HL7lite.Fluent.Accessors.FieldAccessor: property HL7lite.Fluent.Collections.FieldRepetitionCollection Repetitions { public get; }
+HL7lite.Fluent.Accessors.FieldAccessor: property System.Boolean Exists { public get; }
+HL7lite.Fluent.Accessors.FieldAccessor: property System.Boolean HasRepetitions { public get; }
+HL7lite.Fluent.Accessors.FieldAccessor: property System.Boolean HasValue { public get; }
+HL7lite.Fluent.Accessors.FieldAccessor: property System.Boolean IsEmpty { public get; }
+HL7lite.Fluent.Accessors.FieldAccessor: property System.Boolean IsNull { public get; }
+HL7lite.Fluent.Accessors.FieldAccessor: property System.Int32 RepetitionCount { public get; }
+HL7lite.Fluent.Accessors.FieldAccessor: property System.String Raw { public get; }
+HL7lite.Fluent.Accessors.FieldAccessor: public HL7lite.Fluent.Accessors.ComponentAccessor Component(System.Int32 componentIndex)
+HL7lite.Fluent.Accessors.FieldAccessor: public HL7lite.Fluent.Accessors.FieldAccessor Repetition(System.Int32 repetitionIndex)
+HL7lite.Fluent.Accessors.FieldAccessor: public HL7lite.Fluent.Mutators.FieldMutator Set()
+HL7lite.Fluent.Accessors.FieldAccessor: public HL7lite.Fluent.Mutators.FieldMutator Set(System.String value)
+HL7lite.Fluent.Accessors.FieldAccessor: public HL7lite.Fluent.Mutators.FieldMutator SetComponents(System.String[] values)
+HL7lite.Fluent.Accessors.FieldAccessor: public HL7lite.Fluent.Mutators.FieldMutator SetDate(System.DateTime date)
+HL7lite.Fluent.Accessors.FieldAccessor: public HL7lite.Fluent.Mutators.FieldMutator SetDateTime(System.DateTime dateTime)
+HL7lite.Fluent.Accessors.FieldAccessor: public HL7lite.Fluent.Mutators.FieldMutator SetIf(System.String value, System.Boolean condition)
+HL7lite.Fluent.Accessors.FieldAccessor: public HL7lite.Fluent.Mutators.FieldMutator SetNull()
+HL7lite.Fluent.Accessors.FieldAccessor: public HL7lite.Fluent.Mutators.FieldMutator SetRaw(System.String value)
+HL7lite.Fluent.Accessors.FieldAccessor: public System.Nullable<System.DateTime> AsDate(System.Boolean throwOnError = False)
+HL7lite.Fluent.Accessors.FieldAccessor: public System.Nullable<System.DateTime> AsDateTime(System.Boolean throwOnError = False)
+HL7lite.Fluent.Accessors.FieldAccessor: public System.Nullable<System.DateTime> AsDateTime(out System.TimeSpan offset, System.Boolean throwOnError = False)
+HL7lite.Fluent.Accessors.FieldAccessor: public override System.String ToString()
+HL7lite.Fluent.Accessors.SegmentAccessor: property virtual HL7lite.Fluent.Accessors.FieldAccessor this[System.Int32 fieldNumber] { public get; }
+HL7lite.Fluent.Accessors.SegmentAccessor: property virtual System.Boolean Exists { public get; }
+HL7lite.Fluent.Accessors.SegmentAccessor: property virtual System.Boolean HasMultiple { public get; }
+HL7lite.Fluent.Accessors.SegmentAccessor: property virtual System.Boolean IsSingle { public get; }
+HL7lite.Fluent.Accessors.SegmentAccessor: property virtual System.Int32 Count { public get; }
+HL7lite.Fluent.Accessors.SegmentAccessor: protected field readonly HL7lite.Message _message
+HL7lite.Fluent.Accessors.SegmentAccessor: protected field readonly System.String _segmentName
+HL7lite.Fluent.Accessors.SegmentAccessor: public .ctor(HL7lite.Message message, System.String segmentName)
+HL7lite.Fluent.Accessors.SegmentAccessor: public HL7lite.Fluent.Accessors.SegmentAccessor Instance(System.Int32 instanceIndex)
+HL7lite.Fluent.Accessors.SegmentAccessor: public virtual HL7lite.Fluent.Accessors.FieldAccessor Field(System.Int32 fieldNumber)
+HL7lite.Fluent.Accessors.SubComponentAccessor: property System.Boolean Exists { public get; }
+HL7lite.Fluent.Accessors.SubComponentAccessor: property System.Boolean HasValue { public get; }
+HL7lite.Fluent.Accessors.SubComponentAccessor: property System.Boolean IsEmpty { public get; }
+HL7lite.Fluent.Accessors.SubComponentAccessor: property System.Boolean IsNull { public get; }
+HL7lite.Fluent.Accessors.SubComponentAccessor: property System.String Raw { public get; }
+HL7lite.Fluent.Accessors.SubComponentAccessor: public .ctor(HL7lite.Message message, System.String segmentName, System.Int32 fieldIndex, System.Int32 componentIndex, System.Int32 subComponentIndex)
+HL7lite.Fluent.Accessors.SubComponentAccessor: public .ctor(HL7lite.Message message, System.String segmentName, System.Int32 fieldIndex, System.Int32 componentIndex, System.Int32 subComponentIndex, System.Int32 repetitionIndex)
+HL7lite.Fluent.Accessors.SubComponentAccessor: public .ctor(HL7lite.Message message, System.String segmentName, System.Int32 fieldIndex, System.Int32 componentIndex, System.Int32 subComponentIndex, System.Int32 repetitionIndex, System.Int32 segmentInstanceIndex)
+HL7lite.Fluent.Accessors.SubComponentAccessor: public HL7lite.Fluent.Mutators.SubComponentMutator Set()
+HL7lite.Fluent.Accessors.SubComponentAccessor: public HL7lite.Fluent.Mutators.SubComponentMutator Set(System.String value)
+HL7lite.Fluent.Accessors.SubComponentAccessor: public HL7lite.Fluent.Mutators.SubComponentMutator SetIf(System.String value, System.Boolean condition)
+HL7lite.Fluent.Accessors.SubComponentAccessor: public HL7lite.Fluent.Mutators.SubComponentMutator SetNull()
+HL7lite.Fluent.Accessors.SubComponentAccessor: public HL7lite.Fluent.Mutators.SubComponentMutator SetRaw(System.String value)
+HL7lite.Fluent.Accessors.SubComponentAccessor: public override System.String ToString()
+HL7lite.Fluent.Builders.MSHBuilder: public HL7lite.Fluent.Builders.MSHBuilder AutoControlId()
+HL7lite.Fluent.Builders.MSHBuilder: public HL7lite.Fluent.Builders.MSHBuilder AutoTimestamp()
+HL7lite.Fluent.Builders.MSHBuilder: public HL7lite.Fluent.Builders.MSHBuilder ControlId(System.String controlId)
+HL7lite.Fluent.Builders.MSHBuilder: public HL7lite.Fluent.Builders.MSHBuilder Debug()
+HL7lite.Fluent.Builders.MSHBuilder: public HL7lite.Fluent.Builders.MSHBuilder MessageType(System.String messageType)
+HL7lite.Fluent.Builders.MSHBuilder: public HL7lite.Fluent.Builders.MSHBuilder ProcessingId(System.String processingId)
+HL7lite.Fluent.Builders.MSHBuilder: public HL7lite.Fluent.Builders.MSHBuilder Production()
+HL7lite.Fluent.Builders.MSHBuilder: public HL7lite.Fluent.Builders.MSHBuilder Receiver(System.String application, System.String facility)
+HL7lite.Fluent.Builders.MSHBuilder: public HL7lite.Fluent.Builders.MSHBuilder Security(System.String security)
+HL7lite.Fluent.Builders.MSHBuilder: public HL7lite.Fluent.Builders.MSHBuilder Sender(System.String application, System.String facility)
+HL7lite.Fluent.Builders.MSHBuilder: public HL7lite.Fluent.Builders.MSHBuilder Test()
+HL7lite.Fluent.Builders.MSHBuilder: public HL7lite.Fluent.Builders.MSHBuilder Version(System.String version)
+HL7lite.Fluent.Builders.MSHBuilder: public System.Void Build()
+HL7lite.Fluent.Builders.SerializationBuilder: public HL7lite.Fluent.Builders.SerializationBuilder WithEncoding(System.Text.Encoding encoding)
+HL7lite.Fluent.Builders.SerializationBuilder: public HL7lite.Fluent.Builders.SerializationBuilder WithoutTrailingDelimiters()
+HL7lite.Fluent.Builders.SerializationBuilder: public HL7lite.Fluent.Builders.SerializationBuilder WithoutTrailingDelimiters(HL7lite.MessageElement.RemoveDelimitersOptions options)
+HL7lite.Fluent.Builders.SerializationBuilder: public HL7lite.Fluent.FluentMessage ToFile(System.String filePath)
+HL7lite.Fluent.Builders.SerializationBuilder: public HL7lite.Fluent.FluentMessage ToStream(System.IO.Stream stream)
+HL7lite.Fluent.Builders.SerializationBuilder: public System.Boolean TrySerialize(out System.String serializedMessage, out System.String error)
+HL7lite.Fluent.Builders.SerializationBuilder: public System.Byte[] ToBytes()
+HL7lite.Fluent.Builders.SerializationBuilder: public override System.String ToString()
+HL7lite.Fluent.Collections.FieldRepetitionCollection: property HL7lite.Fluent.Accessors.FieldAccessor this[System.Int32 index] { public get; }
+HL7lite.Fluent.Collections.FieldRepetitionCollection: property System.Int32 Count { public get; }
+HL7lite.Fluent.Collections.FieldRepetitionCollection: public .ctor(HL7lite.Message message, System.String segmentName, System.Int32 fieldIndex)
+HL7lite.Fluent.Collections.FieldRepetitionCollection: public .ctor(HL7lite.Message message, System.String segmentName, System.Int32 fieldIndex, System.Int32 segmentInstanceIndex)
+HL7lite.Fluent.Collections.FieldRepetitionCollection: public HL7lite.Fluent.Accessors.FieldAccessor Add()
+HL7lite.Fluent.Collections.FieldRepetitionCollection: public HL7lite.Fluent.Accessors.FieldAccessor Add(System.String value)
+HL7lite.Fluent.Collections.FieldRepetitionCollection: public HL7lite.Fluent.Accessors.FieldAccessor Repetition(System.Int32 repetitionNumber)
+HL7lite.Fluent.Collections.FieldRepetitionCollection: public System.Collections.Generic.IEnumerator<HL7lite.Fluent.Accessors.FieldAccessor> GetEnumerator()
+HL7lite.Fluent.Collections.FieldRepetitionCollection: public System.Void Clear()
+HL7lite.Fluent.Collections.FieldRepetitionCollection: public System.Void RemoveRepetition(System.Int32 repetitionNumber)
+HL7lite.Fluent.Collections.SegmentCollection: property HL7lite.Fluent.Accessors.SegmentAccessor this[System.Int32 index] { public get; }
+HL7lite.Fluent.Collections.SegmentCollection: property System.Boolean HasGroups { public get; }
+HL7lite.Fluent.Collections.SegmentCollection: property System.Int32 Count { public get; }
+HL7lite.Fluent.Collections.SegmentCollection: property System.Int32 GroupCount { public get; }
+HL7lite.Fluent.Collections.SegmentCollection: public .ctor(HL7lite.Message message, System.String segmentName)
+HL7lite.Fluent.Collections.SegmentCollection: public HL7lite.Fluent.Accessors.SegmentAccessor Add()
+HL7lite.Fluent.Collections.SegmentCollection: public HL7lite.Fluent.Accessors.SegmentAccessor AddCopy(HL7lite.Fluent.Accessors.SegmentAccessor segmentAccessor)
+HL7lite.Fluent.Collections.SegmentCollection: public HL7lite.Fluent.Accessors.SegmentAccessor AddCopy(HL7lite.Segment segment)
+HL7lite.Fluent.Collections.SegmentCollection: public HL7lite.Fluent.Accessors.SegmentAccessor Segment(System.Int32 segmentNumber)
+HL7lite.Fluent.Collections.SegmentCollection: public HL7lite.Fluent.Collections.SegmentGroup Group(System.Int32 groupNumber)
+HL7lite.Fluent.Collections.SegmentCollection: public HL7lite.Fluent.Collections.SegmentGroupCollection Groups()
+HL7lite.Fluent.Collections.SegmentCollection: public System.Collections.Generic.IEnumerator<HL7lite.Fluent.Accessors.SegmentAccessor> GetEnumerator()
+HL7lite.Fluent.Collections.SegmentCollection: public System.Void Clear()
+HL7lite.Fluent.Collections.SegmentCollection: public System.Void RemoveSegment(System.Int32 segmentNumber)
+HL7lite.Fluent.Collections.SegmentGroup: property HL7lite.Fluent.Accessors.SegmentAccessor First { public get; }
+HL7lite.Fluent.Collections.SegmentGroup: property HL7lite.Fluent.Accessors.SegmentAccessor Last { public get; }
+HL7lite.Fluent.Collections.SegmentGroup: property HL7lite.Fluent.Accessors.SegmentAccessor this[System.Int32 index] { public get; }
+HL7lite.Fluent.Collections.SegmentGroup: property System.Boolean IsEmpty { public get; }
+HL7lite.Fluent.Collections.SegmentGroup: property System.Int32 Count { public get; }
+HL7lite.Fluent.Collections.SegmentGroup: property System.String SegmentName { public get; }
+HL7lite.Fluent.Collections.SegmentGroup: public .ctor(System.Collections.Generic.IEnumerable<HL7lite.Fluent.Accessors.SegmentAccessor> segments, System.String segmentName)
+HL7lite.Fluent.Collections.SegmentGroup: public System.Collections.Generic.IEnumerator<HL7lite.Fluent.Accessors.SegmentAccessor> GetEnumerator()
+HL7lite.Fluent.Collections.SegmentGroupCollection: property HL7lite.Fluent.Collections.SegmentGroup this[System.Int32 index] { public get; }
+HL7lite.Fluent.Collections.SegmentGroupCollection: property System.Boolean HasGroups { public get; }
+HL7lite.Fluent.Collections.SegmentGroupCollection: property System.Int32 Count { public get; }
+HL7lite.Fluent.Collections.SegmentGroupCollection: property System.Int32 GroupCount { public get; }
+HL7lite.Fluent.Collections.SegmentGroupCollection: public .ctor(HL7lite.Fluent.Collections.SegmentCollection segmentCollection, HL7lite.Message message, System.String segmentName)
+HL7lite.Fluent.Collections.SegmentGroupCollection: public HL7lite.Fluent.Collections.SegmentGroup Group(System.Int32 groupNumber)
+HL7lite.Fluent.Collections.SegmentGroupCollection: public System.Collections.Generic.IEnumerator<HL7lite.Fluent.Collections.SegmentGroup> GetEnumerator()
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor ACC { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor AIG { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor AIL { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor AIP { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor AIS { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor AL1 { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor DG1 { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor EVN { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor FT1 { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor GT1 { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor IAM { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor IN1 { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor IN2 { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor IN3 { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor MRG { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor MSH { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor NK1 { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor NTE { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor OBR { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor OBX { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor ORC { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor PID { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor PR1 { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor PRB { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor PV1 { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor PV2 { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor ROL { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor RXA { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor RXD { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor RXE { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor RXG { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor RXO { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor RXR { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor SCH { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor TXA { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor UB1 { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor UB2 { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Accessors.SegmentAccessor this[System.String segmentName] { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Fluent.Builders.MSHBuilder CreateMSH { public get; }
+HL7lite.Fluent.FluentMessage: property HL7lite.Message UnderlyingMessage { public get; }
+HL7lite.Fluent.FluentMessage: public .ctor(HL7lite.Message message)
+HL7lite.Fluent.FluentMessage: public HL7lite.Fluent.Builders.SerializationBuilder Serialize()
+HL7lite.Fluent.FluentMessage: public HL7lite.Fluent.Collections.SegmentCollection Segments(System.String segmentName)
+HL7lite.Fluent.FluentMessage: public HL7lite.Fluent.FluentMessage Copy()
+HL7lite.Fluent.FluentMessage: public HL7lite.Fluent.FluentMessage GetAck()
+HL7lite.Fluent.FluentMessage: public HL7lite.Fluent.FluentMessage GetNack(System.String code, System.String errorMessage)
+HL7lite.Fluent.FluentMessage: public HL7lite.Fluent.Querying.PathAccessor Path(System.String path)
+HL7lite.Fluent.FluentMessage: public System.Void RemoveTrailingDelimiters()
+HL7lite.Fluent.FluentMessage: public System.Void RemoveTrailingDelimiters(HL7lite.MessageElement.RemoveDelimitersOptions options)
+HL7lite.Fluent.FluentMessage: public static HL7lite.Fluent.FluentMessage Create()
+HL7lite.Fluent.FluentParseResult: property HL7lite.Fluent.FluentMessage Message { public get; }
+HL7lite.Fluent.FluentParseResult: property System.Boolean IsSuccess { public get; }
+HL7lite.Fluent.FluentParseResult: property System.String ErrorCode { public get; }
+HL7lite.Fluent.FluentParseResult: property System.String ErrorMessage { public get; }
+HL7lite.Fluent.FluentParseResult: public System.Void Deconstruct(out System.Boolean isSuccess, out HL7lite.Fluent.FluentMessage message)
+HL7lite.Fluent.FluentParseResult: public System.Void Deconstruct(out System.Boolean isSuccess, out HL7lite.Fluent.FluentMessage message, out System.String errorMessage, out System.String errorCode)
+HL7lite.Fluent.FluentParseResult: public static HL7lite.Fluent.FluentMessage op_Implicit(HL7lite.Fluent.FluentParseResult result)
+HL7lite.Fluent.FluentParseResult: public static System.Boolean op_Implicit(HL7lite.Fluent.FluentParseResult result)
+HL7lite.Fluent.Mutators.ComponentMutator: public .ctor(HL7lite.Message message, System.String segmentCode, System.Int32 fieldIndex, System.Int32 componentIndex)
+HL7lite.Fluent.Mutators.ComponentMutator: public .ctor(HL7lite.Message message, System.String segmentCode, System.Int32 fieldIndex, System.Int32 componentIndex, System.Int32 repetitionIndex)
+HL7lite.Fluent.Mutators.ComponentMutator: public .ctor(HL7lite.Message message, System.String segmentCode, System.Int32 fieldIndex, System.Int32 componentIndex, System.Int32 repetitionIndex, System.Int32 segmentInstanceIndex)
+HL7lite.Fluent.Mutators.ComponentMutator: public HL7lite.Fluent.Mutators.ComponentMutator Clear()
+HL7lite.Fluent.Mutators.ComponentMutator: public HL7lite.Fluent.Mutators.ComponentMutator Component(System.Int32 componentIndex)
+HL7lite.Fluent.Mutators.ComponentMutator: public HL7lite.Fluent.Mutators.ComponentMutator Set(System.String value)
+HL7lite.Fluent.Mutators.ComponentMutator: public HL7lite.Fluent.Mutators.ComponentMutator SetIf(System.String value, System.Boolean condition)
+HL7lite.Fluent.Mutators.ComponentMutator: public HL7lite.Fluent.Mutators.ComponentMutator SetNull()
+HL7lite.Fluent.Mutators.ComponentMutator: public HL7lite.Fluent.Mutators.ComponentMutator SetRaw(System.String value)
+HL7lite.Fluent.Mutators.ComponentMutator: public HL7lite.Fluent.Mutators.ComponentMutator SetSubComponents(System.String[] subComponents)
+HL7lite.Fluent.Mutators.ComponentMutator: public HL7lite.Fluent.Mutators.FieldMutator Field(System.Int32 fieldIndex)
+HL7lite.Fluent.Mutators.ComponentMutator: public HL7lite.Fluent.Mutators.SubComponentMutator SubComponent(System.Int32 subComponentIndex)
+HL7lite.Fluent.Mutators.FieldMutator: public .ctor(HL7lite.Message message, System.String segmentCode, System.Int32 fieldIndex, System.Nullable<System.Int32> repetitionIndex = null, System.Int32 segmentInstanceIndex = 0)
+HL7lite.Fluent.Mutators.FieldMutator: public HL7lite.Fluent.Mutators.ComponentMutator Component(System.Int32 componentIndex)
+HL7lite.Fluent.Mutators.FieldMutator: public HL7lite.Fluent.Mutators.FieldMutator AddRepetition()
+HL7lite.Fluent.Mutators.FieldMutator: public HL7lite.Fluent.Mutators.FieldMutator AddRepetition(System.String value)
+HL7lite.Fluent.Mutators.FieldMutator: public HL7lite.Fluent.Mutators.FieldMutator Clear()
+HL7lite.Fluent.Mutators.FieldMutator: public HL7lite.Fluent.Mutators.FieldMutator Field(System.Int32 fieldIndex)
+HL7lite.Fluent.Mutators.FieldMutator: public HL7lite.Fluent.Mutators.FieldMutator Set(System.String value)
+HL7lite.Fluent.Mutators.FieldMutator: public HL7lite.Fluent.Mutators.FieldMutator SetComponents(System.String[] components)
+HL7lite.Fluent.Mutators.FieldMutator: public HL7lite.Fluent.Mutators.FieldMutator SetDate(System.DateTime date)
+HL7lite.Fluent.Mutators.FieldMutator: public HL7lite.Fluent.Mutators.FieldMutator SetDateTime(System.DateTime dateTime)
+HL7lite.Fluent.Mutators.FieldMutator: public HL7lite.Fluent.Mutators.FieldMutator SetIf(System.String value, System.Boolean condition)
+HL7lite.Fluent.Mutators.FieldMutator: public HL7lite.Fluent.Mutators.FieldMutator SetNull()
+HL7lite.Fluent.Mutators.FieldMutator: public HL7lite.Fluent.Mutators.FieldMutator SetRaw(System.String value)
+HL7lite.Fluent.Mutators.FieldMutator: public HL7lite.Fluent.Mutators.SubComponentMutator SubComponent(System.Int32 componentIndex, System.Int32 subComponentIndex)
+HL7lite.Fluent.Mutators.SubComponentMutator: public .ctor(HL7lite.Message message, System.String segmentCode, System.Int32 fieldIndex, System.Int32 componentIndex, System.Int32 subComponentIndex)
+HL7lite.Fluent.Mutators.SubComponentMutator: public .ctor(HL7lite.Message message, System.String segmentCode, System.Int32 fieldIndex, System.Int32 componentIndex, System.Int32 subComponentIndex, System.Int32 repetitionIndex)
+HL7lite.Fluent.Mutators.SubComponentMutator: public .ctor(HL7lite.Message message, System.String segmentCode, System.Int32 fieldIndex, System.Int32 componentIndex, System.Int32 subComponentIndex, System.Int32 repetitionIndex, System.Int32 segmentInstanceIndex)
+HL7lite.Fluent.Mutators.SubComponentMutator: public HL7lite.Fluent.Mutators.ComponentMutator Component(System.Int32 componentIndex)
+HL7lite.Fluent.Mutators.SubComponentMutator: public HL7lite.Fluent.Mutators.FieldMutator Field(System.Int32 fieldIndex)
+HL7lite.Fluent.Mutators.SubComponentMutator: public HL7lite.Fluent.Mutators.SubComponentMutator Clear()
+HL7lite.Fluent.Mutators.SubComponentMutator: public HL7lite.Fluent.Mutators.SubComponentMutator Set(System.String value)
+HL7lite.Fluent.Mutators.SubComponentMutator: public HL7lite.Fluent.Mutators.SubComponentMutator SetIf(System.String value, System.Boolean condition)
+HL7lite.Fluent.Mutators.SubComponentMutator: public HL7lite.Fluent.Mutators.SubComponentMutator SetNull()
+HL7lite.Fluent.Mutators.SubComponentMutator: public HL7lite.Fluent.Mutators.SubComponentMutator SetRaw(System.String value)
+HL7lite.Fluent.Mutators.SubComponentMutator: public HL7lite.Fluent.Mutators.SubComponentMutator SubComponent(System.Int32 subComponentIndex)
+HL7lite.Fluent.Querying.ParsedPath: property System.Boolean IsComponentLevel { public get; }
+HL7lite.Fluent.Querying.ParsedPath: property System.Boolean IsFieldLevel { public get; }
+HL7lite.Fluent.Querying.ParsedPath: property System.Boolean IsSegmentLevel { public get; }
+HL7lite.Fluent.Querying.ParsedPath: property System.Boolean IsSubComponentLevel { public get; }
+HL7lite.Fluent.Querying.ParsedPath: property System.Int32 FieldRepetition { public get; public set; }
+HL7lite.Fluent.Querying.ParsedPath: property System.Int32 SegmentRepetition { public get; public set; }
+HL7lite.Fluent.Querying.ParsedPath: property System.Nullable<System.Int32> ComponentNumber { public get; public set; }
+HL7lite.Fluent.Querying.ParsedPath: property System.Nullable<System.Int32> FieldNumber { public get; public set; }
+HL7lite.Fluent.Querying.ParsedPath: property System.Nullable<System.Int32> SubComponentNumber { public get; public set; }
+HL7lite.Fluent.Querying.ParsedPath: property System.String SegmentName { public get; public set; }
+HL7lite.Fluent.Querying.ParsedPath: public .ctor()
+HL7lite.Fluent.Querying.ParsedPath: public override System.String ToString()
+HL7lite.Fluent.Querying.PathAccessor: property System.Boolean Exists { public get; }
+HL7lite.Fluent.Querying.PathAccessor: property System.Boolean HasValue { public get; }
+HL7lite.Fluent.Querying.PathAccessor: property System.Boolean IsNull { public get; }
+HL7lite.Fluent.Querying.PathAccessor: property System.String Raw { public get; }
+HL7lite.Fluent.Querying.PathAccessor: public HL7lite.Fluent.FluentMessage Set(System.String value)
+HL7lite.Fluent.Querying.PathAccessor: public HL7lite.Fluent.FluentMessage SetIf(System.String value, System.Boolean condition)
+HL7lite.Fluent.Querying.PathAccessor: public HL7lite.Fluent.FluentMessage SetNull()
+HL7lite.Fluent.Querying.PathAccessor: public HL7lite.Fluent.FluentMessage SetRaw(System.String value)
+HL7lite.Fluent.Querying.PathAccessor: public override System.String ToString()
+HL7lite.Fluent.Querying.PathParser: public static HL7lite.Fluent.Querying.ParsedPath Parse(System.String path)
+HL7lite.Fluent.Querying.PathParser: public static System.Boolean IsValid(System.String path)
+HL7lite.Fluent.Querying.PathParser: public static System.Boolean PathExists(HL7lite.Message message, System.String path)
+HL7lite.Fluent.Querying.PathParser: public static System.Boolean SetValue(HL7lite.Message message, System.String path, System.String value)
+HL7lite.Fluent.Querying.PathParser: public static System.Boolean TryParse(System.String path, out HL7lite.Fluent.Querying.ParsedPath parsedPath)
+HL7lite.Fluent.Querying.PathParser: public static System.String GetValue(HL7lite.Message message, System.String path)
+HL7lite.Fluent.StringExtensions: public static HL7lite.Fluent.FluentParseResult TryParse(System.String hl7Message, System.Boolean validate = True)
+HL7lite.HL7Encoding: property System.Char ComponentDelimiter { public get; public set; }
+HL7lite.HL7Encoding: property System.Char EscapeCharacter { public get; public set; }
+HL7lite.HL7Encoding: property System.Char FieldDelimiter { public get; public set; }
+HL7lite.HL7Encoding: property System.Char RepeatDelimiter { public get; public set; }
+HL7lite.HL7Encoding: property System.Char SubComponentDelimiter { public get; public set; }
+HL7lite.HL7Encoding: property System.String AllDelimiters { public get; }
+HL7lite.HL7Encoding: property System.String PresentButNull { public get; public set; }
+HL7lite.HL7Encoding: property System.String SegmentDelimiter { public get; public set; }
+HL7lite.HL7Encoding: public .ctor()
+HL7lite.HL7Encoding: public System.String Decode(System.String encodedValue)
+HL7lite.HL7Encoding: public System.String Encode(System.String val)
+HL7lite.HL7Encoding: public System.Void EvaluateDelimiters(System.String delimiters)
+HL7lite.HL7Encoding: public System.Void EvaluateSegmentDelimiter(System.String message)
+HL7lite.HL7Exception: property System.String ErrorCode { public get; public set; }
+HL7lite.HL7Exception: public .ctor(System.String message)
+HL7lite.HL7Exception: public .ctor(System.String message, System.String Code)
+HL7lite.HL7Exception: public const System.String BAD_MESSAGE = Validation Error - Bad Message
+HL7lite.HL7Exception: public const System.String INVALID_REQUEST = Validation Error - Request Format Not Valid
+HL7lite.HL7Exception: public const System.String PARSING_ERROR = Parsing Error
+HL7lite.HL7Exception: public const System.String REQUIRED_FIELD_MISSING = Validation Error - Required field missing in message
+HL7lite.HL7Exception: public const System.String SEGMENT_TOO_SHORT = Validation Error - Segment Too Short
+HL7lite.HL7Exception: public const System.String SERIALIZATION_ERROR = Serialization Error
+HL7lite.HL7Exception: public const System.String UNSUPPORTED_MESSAGE_TYPE = Validation Error - Message Type not supported by this implementation
+HL7lite.HL7Exception: public override System.String ToString()
+HL7lite.Message: property HL7lite.HL7Encoding Encoding { public get; public set; }
+HL7lite.Message: property System.Int16 SegmentCount { public get; public set; }
+HL7lite.Message: property System.String HL7Message { public get; public set; }
+HL7lite.Message: property System.String MessageControlID { public get; public set; }
+HL7lite.Message: property System.String MessageStructure { public get; public set; }
+HL7lite.Message: property System.String ProcessingID { public get; public set; }
+HL7lite.Message: property System.String Version { public get; public set; }
+HL7lite.Message: public .ctor()
+HL7lite.Message: public .ctor(System.String strMessage)
+HL7lite.Message: public HL7lite.Message GetACK()
+HL7lite.Message: public HL7lite.Message GetNACK(System.String code, System.String errMsg)
+HL7lite.Message: public HL7lite.Segment DefaultSegment(System.String segmentName)
+HL7lite.Message: public System.Boolean AddNewSegment(HL7lite.Segment newSegment)
+HL7lite.Message: public System.Boolean HasRepetitions(System.String strValueFormat)
+HL7lite.Message: public System.Boolean IsComponentized(System.String strValueFormat)
+HL7lite.Message: public System.Boolean IsSubComponentized(System.String strValueFormat)
+HL7lite.Message: public System.Boolean RemoveSegment(System.String segmentName, System.Int32 index = 0)
+HL7lite.Message: public System.Boolean SetValue(System.String strValueFormat, System.String strValue)
+HL7lite.Message: public System.Boolean ValueExists(System.String strValueFormat)
+HL7lite.Message: public System.Byte[] GetMLLP(System.Boolean validate = False)
+HL7lite.Message: public System.Collections.Generic.List<HL7lite.Segment> Segments()
+HL7lite.Message: public System.Collections.Generic.List<HL7lite.Segment> Segments(System.String segmentName)
+HL7lite.Message: public System.String GetValue(System.String strValueFormat)
+HL7lite.Message: public System.String SerializeMessage(System.Boolean validate)
+HL7lite.Message: public System.Void AddSegmentMSH()
+HL7lite.Message: public System.Void AddSegmentMSH(System.String sendingApplication, System.String sendingFacility, System.String receivingApplication, System.String receivingFacility, System.String security, System.String messageType, System.String messageControlID, System.String processingID, System.String version)
+HL7lite.Message: public System.Void ParseMessage(System.Boolean serializeCheck = True, System.Boolean validate = True)
+HL7lite.Message: public System.Void PutValue(System.String strValueFormat, System.String strValue)
+HL7lite.Message: public System.Void RemoveTrailingDelimiters(HL7lite.MessageElement.RemoveDelimitersOptions options)
+HL7lite.Message: public override System.Boolean Equals(System.Object obj)
+HL7lite.Message: public override System.Int32 GetHashCode()
+HL7lite.MessageElement.RemoveDelimitersOptions: property System.Boolean Components { public get; public set; }
+HL7lite.MessageElement.RemoveDelimitersOptions: property System.Boolean Fields { public get; public set; }
+HL7lite.MessageElement.RemoveDelimitersOptions: property System.Boolean SubComponent { public get; public set; }
+HL7lite.MessageElement.RemoveDelimitersOptions: property static HL7lite.MessageElement.RemoveDelimitersOptions All { public get; }
+HL7lite.MessageElement.RemoveDelimitersOptions: public .ctor()
+HL7lite.MessageElement: property HL7lite.HL7Encoding Encoding { public get; }
+HL7lite.MessageElement: property System.String Value { public get; public set; }
+HL7lite.MessageElement: protected .ctor()
+HL7lite.MessageElement: protected abstract System.Void ProcessValue()
+HL7lite.MessageElement: protected field System.String _value
+HL7lite.MessageElement: public abstract System.String SerializeValue()
+HL7lite.MessageElement: public abstract System.Void RemoveTrailingDelimiters(HL7lite.MessageElement.RemoveDelimitersOptions options)
+HL7lite.MessageHelper: public static System.Byte[] GetMLLP(System.String message, System.Text.Encoding encoding = null)
+HL7lite.MessageHelper: public static System.Collections.Generic.List<System.String> SplitMessage(System.String message)
+HL7lite.MessageHelper: public static System.Collections.Generic.List<System.String> SplitString(System.String strStringToSplit, System.Char chSplitBy, System.StringSplitOptions splitOptions = None)
+HL7lite.MessageHelper: public static System.Collections.Generic.List<System.String> SplitString(System.String strStringToSplit, System.Char[] chSplitBy, System.StringSplitOptions splitOptions = None)
+HL7lite.MessageHelper: public static System.Collections.Generic.List<System.String> SplitString(System.String strStringToSplit, System.String splitBy, System.StringSplitOptions splitOptions = None)
+HL7lite.MessageHelper: public static System.Nullable<System.DateTime> ParseDateTime(System.String dateTimeString, System.Boolean throwExeption = False)
+HL7lite.MessageHelper: public static System.Nullable<System.DateTime> ParseDateTime(System.String dateTimeString, out System.TimeSpan offset, System.Boolean throwExeption = False)
+HL7lite.MessageHelper: public static System.String LongDateWithFractionOfSecond(System.DateTime dt)
+HL7lite.MessageHelper: public static System.String[] ExtractMessages(System.String messages)
+HL7lite.Segment: property System.String Name { public get; public set; }
+HL7lite.Segment: protected override System.Void ProcessValue()
+HL7lite.Segment: public .ctor(HL7lite.HL7Encoding encoding)
+HL7lite.Segment: public .ctor(System.String name, HL7lite.HL7Encoding encoding)
+HL7lite.Segment: public HL7lite.Field EnsureField(System.Int32 position, System.Int32 repetition = 1)
+HL7lite.Segment: public HL7lite.Field Fields(System.Int32 position)
+HL7lite.Segment: public HL7lite.Segment DeepCopy()
+HL7lite.Segment: public System.Boolean AddNewField(HL7lite.Field field, System.Int32 position = -1)
+HL7lite.Segment: public System.Collections.Generic.List<HL7lite.Field> GetAllFields()
+HL7lite.Segment: public System.Void AddEmptyField()
+HL7lite.Segment: public System.Void AddNewField(System.String content, System.Boolean isDelimiters)
+HL7lite.Segment: public System.Void AddNewField(System.String content, System.Int32 position = -1)
+HL7lite.Segment: public System.Void SwapFields(System.Int32 position1, System.Int32 position2)
+HL7lite.Segment: public override System.String SerializeValue()
+HL7lite.Segment: public override System.Void RemoveTrailingDelimiters(HL7lite.MessageElement.RemoveDelimitersOptions options)
+HL7lite.SubComponent: protected override System.Void ProcessValue()
+HL7lite.SubComponent: public .ctor()
+HL7lite.SubComponent: public .ctor(System.String val, HL7lite.HL7Encoding encoding)
+HL7lite.SubComponent: public override System.String SerializeValue()
+HL7lite.SubComponent: public override System.Void RemoveTrailingDelimiters(HL7lite.MessageElement.RemoveDelimitersOptions options)
+abstract class HL7lite.MessageElement
+class HL7lite.Component : HL7lite.MessageElement
+class HL7lite.Field : HL7lite.MessageElement
+class HL7lite.Fluent.Accessors.ComponentAccessor
+class HL7lite.Fluent.Accessors.FieldAccessor
+class HL7lite.Fluent.Accessors.SegmentAccessor
+class HL7lite.Fluent.Accessors.SubComponentAccessor
+class HL7lite.Fluent.Builders.MSHBuilder
+class HL7lite.Fluent.Builders.SerializationBuilder
+class HL7lite.Fluent.Collections.FieldRepetitionCollection : System.Collections.Generic.IEnumerable<HL7lite.Fluent.Accessors.FieldAccessor>, System.Collections.IEnumerable
+class HL7lite.Fluent.Collections.SegmentCollection : System.Collections.Generic.IEnumerable<HL7lite.Fluent.Accessors.SegmentAccessor>, System.Collections.IEnumerable
+class HL7lite.Fluent.Collections.SegmentGroup : System.Collections.Generic.IEnumerable<HL7lite.Fluent.Accessors.SegmentAccessor>, System.Collections.IEnumerable
+class HL7lite.Fluent.Collections.SegmentGroupCollection : System.Collections.Generic.IEnumerable<HL7lite.Fluent.Collections.SegmentGroup>, System.Collections.IEnumerable
+class HL7lite.Fluent.FluentMessage
+class HL7lite.Fluent.FluentParseResult
+class HL7lite.Fluent.Mutators.ComponentMutator
+class HL7lite.Fluent.Mutators.FieldMutator
+class HL7lite.Fluent.Mutators.SubComponentMutator
+class HL7lite.Fluent.Querying.ParsedPath
+class HL7lite.Fluent.Querying.PathAccessor
+class HL7lite.HL7Encoding
+class HL7lite.HL7Exception : System.Exception, System.Runtime.Serialization.ISerializable
+class HL7lite.Message
+class HL7lite.MessageElement.RemoveDelimitersOptions
+class HL7lite.Segment : HL7lite.MessageElement
+class HL7lite.SubComponent : HL7lite.MessageElement
+static class HL7lite.Fluent.Querying.PathParser
+static class HL7lite.Fluent.StringExtensions
+static class HL7lite.MessageHelper

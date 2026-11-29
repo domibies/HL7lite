@@ -23,6 +23,9 @@
 		<Summary>Lightweight HL7 2.x library compatible with .Net Standard and .Net Core, strong named</Summary>
 		<Title>HL7lite</Title>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<!-- dotnet pack fails on any binary break against the last stable release -->
+		<EnablePackageValidation>true</EnablePackageValidation>
+		<PackageValidationBaselineVersion>1.2.0</PackageValidationBaselineVersion>
 	</PropertyGroup>
 
 	<PropertyGroup>
