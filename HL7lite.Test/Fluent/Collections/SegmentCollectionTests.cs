@@ -1152,7 +1152,7 @@ OBX|1|TX|GLUCOSE|1|120|mg/dl|70-100|H|||F";
                 // If these are null/empty, we've reproduced the issue
                 if (string.IsNullOrEmpty(field1) && string.IsNullOrEmpty(field2) && string.IsNullOrEmpty(field5))
                 {
-                    Assert.True(false, "Reproduced user's issue: AddCopy from fluent-created message produces empty segment!");
+                    Assert.Fail("Reproduced user's issue: AddCopy from fluent-created message produces empty segment!");
                 }
                 else
                 {

@@ -344,7 +344,7 @@ namespace HL7lite.Test.Fluent.Collections
             // The main assertion - expect 2 groups but document what we actually get
             if (groups.Count != 2)
             {
-                Assert.True(false, $"Expected 2 groups but got {groups.Count}. DG1 segments total: {allDG1Segments.Count}, segments in groups: {totalSegmentsInGroups}. DG1 segments: {dg1InfoString}. Group sizes: {groupSizeInfo}");
+                Assert.Fail($"Expected 2 groups but got {groups.Count}. DG1 segments total: {allDG1Segments.Count}, segments in groups: {totalSegmentsInGroups}. DG1 segments: {dg1InfoString}. Group sizes: {groupSizeInfo}");
             }
             
             // If we get here, groups.Count == 2, so let's verify the group contents
