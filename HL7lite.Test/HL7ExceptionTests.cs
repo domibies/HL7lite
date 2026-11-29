@@ -151,7 +151,7 @@ namespace HL7lite.Test
             catch (Exception)
             {
                 // This should not be reached
-                Assert.True(false, "Expected HL7Exception but caught different exception type");
+                Assert.Fail("Expected HL7Exception but caught different exception type");
             }
         }
     }
