@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.sln text eol=crlf
+*.snk binary
+*.png binary
+# HL7 sample messages: line endings are part of the test data
+HL7lite.Test/*.txt -text
