@@ -26,7 +26,7 @@ HL7lite is a lightweight HL7 2.x parser: the legacy `Message` API plus the Fluen
 
 - Branch names: `<type>/<short-description>`, lower-case with hyphens, e.g. `fix/escape-decoding`, `ci/analyzers`, `docs/readme-trim`. No generated or random names.
 - Commit messages: conventional commits (`fix:`, `feat:`, `docs:`, `test:`, `refactor:`, `ci:`, `chore:`), imperative, one subject line of 72 characters or fewer.
-- Author and committer of every commit: `domibies <8329215+domibies@users.noreply.github.com>`.
+- Commit as the repository maintainer, never as Claude or any other tool identity. If git is not configured with the maintainer's identity, stop and ask.
 - **No AI attribution anywhere**: no `Co-Authored-By` trailers, session links, or "Generated with" lines in commits, tags, PRs, code or docs.
 
 ## Security and privacy

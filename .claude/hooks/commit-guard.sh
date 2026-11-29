@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PreToolUse(Bash) guard: commits must use the maintainer identity and carry no AI attribution.
+# PreToolUse(Bash) guard: commits must not use a tool identity and carry no AI attribution.
 input=$(cat)
 printf '%s' "$input" | grep -Eq 'git +(commit|merge|tag|rebase|cherry-pick|revert)|gh +pr' || exit 0
 
@@ -8,11 +8,11 @@ if printf '%s' "$input" | grep -Eiq 'Co-Authored-By: *Claude|Claude-Session:|Gen
   exit 2
 fi
 
-expected='8329215+domibies@users.noreply.github.com'
 dir="${CLAUDE_PROJECT_DIR:-.}"
-actual=$(git -C "$dir" config user.email 2>/dev/null)
-if [ "$actual" != "$expected" ]; then
-  echo "Blocked: git user.email is '$actual'. Run: git config user.name domibies && git config user.email $expected" >&2
+author=$(git -C "$dir" var GIT_AUTHOR_IDENT 2>/dev/null)
+committer=$(git -C "$dir" var GIT_COMMITTER_IDENT 2>/dev/null)
+if printf '%s\n%s' "$author" "$committer" | grep -Eiq 'anthropic\.com|^Claude '; then
+  echo "Blocked: git is configured with a tool identity. Author and committer must be the repository maintainer; ask the maintainer which identity to use (git config user.name / user.email, or the GIT_AUTHOR_* and GIT_COMMITTER_* environment variables)." >&2
   exit 2
 fi
 exit 0
