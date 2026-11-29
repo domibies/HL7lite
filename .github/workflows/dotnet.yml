@@ -30,9 +30,12 @@ jobs:
       run: dotnet restore
     - name: Build
       run: dotnet build --configuration Release --no-restore
-    # On Windows this also runs the suite on .NET Framework 4.8
     - name: Test with Coverage
-      run: dotnet test --no-restore --verbosity normal --collect:"XPlat Code Coverage" --results-directory ./coverage
+      run: dotnet test --no-restore --framework net8.0 --collect:"XPlat Code Coverage" --results-directory ./coverage
+    # No coverage here: instrumenting the strong-named assembly invalidates its signature on .NET Framework
+    - name: Test on .NET Framework 4.8
+      if: matrix.os == 'windows-latest'
+      run: dotnet test --no-restore --framework net48
     - name: Generate Coverage Report
       if: matrix.os == 'ubuntu-latest'
       run: |
