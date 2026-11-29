@@ -393,7 +393,7 @@ class HL7lite.Fluent.Mutators.SubComponentMutator
 class HL7lite.Fluent.Querying.ParsedPath
 class HL7lite.Fluent.Querying.PathAccessor
 class HL7lite.HL7Encoding
-class HL7lite.HL7Exception : System.Exception, System.Runtime.Serialization.ISerializable
+class HL7lite.HL7Exception : System.Exception
 class HL7lite.Message
 class HL7lite.MessageElement.RemoveDelimitersOptions
 class HL7lite.Segment : HL7lite.MessageElement
