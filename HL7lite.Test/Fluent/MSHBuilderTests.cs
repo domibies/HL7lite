@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using HL7lite.Fluent;
 using HL7lite.Fluent.Builders;
 using Xunit;
@@ -375,7 +376,7 @@ namespace HL7lite.Test.Fluent
         }
 
         [Fact]
-        public void AutoControlId_MultipleRapidCalls_ShouldGenerateSequentialIds()
+        public void AutoControlId_MultipleRapidCalls_ShouldGenerateUniqueIds()
         {
             // Arrange
             var controlIds = new string[5];
@@ -396,33 +397,10 @@ namespace HL7lite.Test.Fluent
                 controlIds[i] = fluent.MSH[10].Raw;
             }
 
-            // Assert - Control IDs should be sequential (when generated within same second)
-            for (int i = 1; i < controlIds.Length; i++)
-            {
-                var prev = controlIds[i - 1];
-                var curr = controlIds[i];
-                
-                // Both should have same format (18 characters: 14 timestamp + 4 counter)
-                Assert.Equal(18, prev.Length);
-                Assert.Equal(18, curr.Length);
-                
-                // Extract timestamp and counter parts
-                var prevTimestamp = prev.Substring(0, 14);
-                var currTimestamp = curr.Substring(0, 14);
-                var prevCounter = int.Parse(prev.Substring(14, 4));
-                var currCounter = int.Parse(curr.Substring(14, 4));
-                
-                // If timestamps are the same (generated within same second), counters should be sequential
-                if (prevTimestamp == currTimestamp)
-                {
-                    // Counter should increment by 1, or wrap around from 9999 to 0
-                    var expectedNext = (prevCounter + 1) % 10000;
-                    Assert.Equal(expectedNext, currCounter);
-                }
-                
-                // All IDs should be unique
-                Assert.NotEqual(prev, curr);
-            }
+            // Assert - 14 digit timestamp + 4 digit counter, all unique. The counter is shared
+            // process-wide, so other tests running in parallel may consume values in between.
+            Assert.All(controlIds, id => Assert.Matches("^[0-9]{18}$", id));
+            Assert.Equal(controlIds.Length, controlIds.Distinct().Count());
         }
     }
 }
