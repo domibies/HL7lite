@@ -115,15 +115,16 @@ namespace HL7lite.Test.Characterization
             Assert.Equal("PID|1||ID1~NEW~ID3||Doe^John", Pid(fluent));
         }
 
-        // Intended: 19850315 regardless of the current culture.
-        [Fact]
-        public void SetDate_ThaiCulture_WritesBuddhistYear()
+        [Theory]
+        [InlineData("th-TH")]
+        [InlineData("ar-SA")]
+        public void SetDate_IgnoresCurrentCulture(string culture)
         {
             var fluent = Create();
             var saved = CultureInfo.CurrentCulture;
             try
             {
-                CultureInfo.CurrentCulture = new CultureInfo("th-TH");
+                CultureInfo.CurrentCulture = new CultureInfo(culture);
                 fluent.PID[7].SetDate(new DateTime(1985, 3, 15));
             }
             finally
@@ -131,7 +132,7 @@ namespace HL7lite.Test.Characterization
                 CultureInfo.CurrentCulture = saved;
             }
 
-            Assert.Equal("25280315", fluent.PID[7].Raw);
+            Assert.Equal("19850315", fluent.PID[7].Raw);
         }
 
         // Intended: Raw is wire format (a\T\b); only ToString() decodes.

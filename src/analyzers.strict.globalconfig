@@ -3,15 +3,11 @@ is_global = true
 # The ratcheted rules at full strength. Used by the habit hook (-p:HabitStrict=true)
 # so that new code is held to the target standard. Keep in sync with analyzers.ratchet.globalconfig.
 dotnet_diagnostic.CA1031.severity = warning
-dotnet_diagnostic.CA1032.severity = warning
 dotnet_diagnostic.CA1062.severity = warning
 dotnet_diagnostic.CA1305.severity = warning
 dotnet_diagnostic.CA1307.severity = warning
 dotnet_diagnostic.CA1309.severity = warning
-dotnet_diagnostic.CA1310.severity = warning
 dotnet_diagnostic.CA1820.severity = warning
-dotnet_diagnostic.CA2200.severity = warning
-dotnet_diagnostic.CA2201.severity = warning
 dotnet_diagnostic.CA1806.severity = warning
 dotnet_diagnostic.CA1854.severity = warning
 dotnet_diagnostic.CA1805.severity = warning

@@ -370,7 +370,7 @@ namespace HL7lite.Fluent.Mutators
         /// </example>
         public FieldMutator SetDate(DateTime date)
         {
-            var hl7Date = date.ToString("yyyyMMdd");
+            var hl7Date = date.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture);
             return Set(hl7Date);
         }
 

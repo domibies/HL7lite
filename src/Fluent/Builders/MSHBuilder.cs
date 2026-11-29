@@ -215,7 +215,7 @@ namespace HL7lite.Fluent.Builders
             lock (_counterLock)
             {
                 _counter = (_counter + 1) % 10000; // Reset after 9999
-                return $"{DateTime.UtcNow:yyyyMMddHHmmss}{_counter:D4}";
+                return DateTime.UtcNow.ToString("yyyyMMddHHmmss", System.Globalization.CultureInfo.InvariantCulture) + _counter.ToString("D4", System.Globalization.CultureInfo.InvariantCulture);
             }
         }
     }

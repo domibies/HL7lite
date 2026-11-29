@@ -1,5 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -19,7 +20,15 @@ namespace HL7lite
         public string MessageStructure { get; set; }
         public string MessageControlID { get; set; }
         public string ProcessingID { get; set; }
-        public short SegmentCount { get; set; }
+        private int segmentCount;
+        private int nextSequenceNo;
+
+        /// <summary>Number of segments in the message, capped at short.MaxValue.</summary>
+        public short SegmentCount
+        {
+            get { return (short)Math.Min(segmentCount, short.MaxValue); }
+            set { segmentCount = value; }
+        }
         public HL7Encoding Encoding { get; set; } = new HL7Encoding();
 
         private const string segmentRegex = "^[A-Z][A-Z][A-Z0-9]$";
@@ -53,7 +62,7 @@ namespace HL7lite
 
         public override int GetHashCode()
         {
-            return this.HL7Message.GetHashCode();
+            return this.HL7Message == null ? 0 : this.HL7Message.GetHashCode();
         }
 
         /// <summary>
@@ -71,13 +80,13 @@ namespace HL7lite
                 if(validate)
                     this.validateMessage();
             }
-            catch (HL7Exception ex)
+            catch (HL7Exception)
             {
-                throw ex;
+                throw;
             }
             catch (Exception ex)
             {
-                throw new HL7Exception("Unhandled Exception in validation - " + ex.Message, HL7Exception.BAD_MESSAGE);
+                throw new HL7Exception("Unhandled Exception in validation - " + ex.Message, HL7Exception.BAD_MESSAGE, ex);
             }
 
             try
@@ -85,7 +94,7 @@ namespace HL7lite
                 if (this.allSegments == null || this.allSegments.Count <= 0)
                     this.allSegments = MessageHelper.SplitMessage(HL7Message);
 
-                short SegSeqNo = 0;
+                int parsedSegments = 0;
 
                 foreach (string strSegment in this.allSegments)
                 {
@@ -94,15 +103,15 @@ namespace HL7lite
 
                     Segment newSegment = new Segment(this.Encoding)
                     {
-                        Name = strSegment.Substring(0, 3),
-                        Value = strSegment,
-                        SequenceNo = SegSeqNo++
+                        Name = strSegment.Length >= 3 ? strSegment.Substring(0, 3) : strSegment
                     };
+                    newSegment.SetParsedValue(strSegment);
+                    parsedSegments++;
 
                     this.AddNewSegment(newSegment);
                 }
 
-                this.SegmentCount = SegSeqNo;
+                this.segmentCount = parsedSegments;
 
                 string strSerializedMessage = string.Empty;
 
@@ -112,7 +121,7 @@ namespace HL7lite
                 }
                 catch (HL7Exception ex)
                 {
-                    throw new HL7Exception("Failed to serialize parsed message with error - " + ex.Message, HL7Exception.PARSING_ERROR);
+                    throw new HL7Exception("Failed to serialize parsed message with error - " + ex.Message, HL7Exception.PARSING_ERROR, ex);
                 }
 
                 if (!string.IsNullOrEmpty(strSerializedMessage))
@@ -127,7 +136,7 @@ namespace HL7lite
             }
             catch (Exception ex)
             {
-                throw new HL7Exception("Failed to parse the message with error - " + ex.Message, HL7Exception.PARSING_ERROR);
+                throw new HL7Exception("Failed to parse the message with error - " + ex.Message, HL7Exception.PARSING_ERROR, ex);
             }
         }
 
@@ -161,7 +170,7 @@ namespace HL7lite
                 catch (Exception ex)
                 {
                     if (currentSegName == "MSH")
-                        throw new HL7Exception("Failed to serialize the MSH segment with error - " + ex.Message, HL7Exception.SERIALIZATION_ERROR);
+                        throw new HL7Exception("Failed to serialize the MSH segment with error - " + ex.Message, HL7Exception.SERIALIZATION_ERROR, ex);
                     else 
                         throw;
                 }
@@ -170,7 +179,7 @@ namespace HL7lite
             }
             catch (Exception ex)
             {
-                throw new HL7Exception("Failed to serialize the message with error - " + ex.Message, HL7Exception.SERIALIZATION_ERROR);
+                throw new HL7Exception("Failed to serialize the message with error - " + ex.Message, HL7Exception.SERIALIZATION_ERROR, ex);
             }
         }
 
@@ -234,7 +243,7 @@ namespace HL7lite
                         }
                         catch (Exception ex)
                         {
-                            throw new HL7Exception("SubComponent not available - " + strValueFormat + " Error: " + ex.Message);
+                            throw new HL7Exception("SubComponent not available - " + strValueFormat + " Error: " + ex.Message, null, ex);
                         }
                     }
                     else if (comCount == 3)
@@ -251,7 +260,7 @@ namespace HL7lite
                         }
                         catch (Exception ex)
                         {
-                            throw new HL7Exception("Component not available - " + strValueFormat + " Error: " + ex.Message);
+                            throw new HL7Exception("Component not available - " + strValueFormat + " Error: " + ex.Message, null, ex);
                         }
                     }
                     else if (comCount == 2)
@@ -263,7 +272,7 @@ namespace HL7lite
                         }
                         catch (Exception ex)
                         {
-                            throw new HL7Exception("Field not available - " + strValueFormat + " Error: " + ex.Message);
+                            throw new HL7Exception("Field not available - " + strValueFormat + " Error: " + ex.Message, null, ex);
                         }
                     }
                     else
@@ -274,7 +283,7 @@ namespace HL7lite
                         }
                         catch (Exception ex)
                         {
-                            throw new HL7Exception("Segment value not available - " + strValueFormat + " Error: " + ex.Message);
+                            throw new HL7Exception("Segment value not available - " + strValueFormat + " Error: " + ex.Message, null, ex);
                         }
                     }
                 }
@@ -385,7 +394,7 @@ namespace HL7lite
                         }
                         catch (Exception ex)
                         {
-                            throw new HL7Exception("SubComponent not available - " + strValueFormat + " Error: " + ex.Message);
+                            throw new HL7Exception("SubComponent not available - " + strValueFormat + " Error: " + ex.Message, null, ex);
                         }
                     }
                     else if (comCount == 3)
@@ -400,7 +409,7 @@ namespace HL7lite
                         }
                         catch (Exception ex)
                         {
-                            throw new HL7Exception("Component not available - " + strValueFormat + " Error: " + ex.Message);
+                            throw new HL7Exception("Component not available - " + strValueFormat + " Error: " + ex.Message, null, ex);
                         }
                     }
                     else if (comCount == 2)
@@ -413,7 +422,7 @@ namespace HL7lite
                         }
                         catch (Exception ex)
                         {
-                            throw new HL7Exception("Field not available - " + strValueFormat + " Error: " + ex.Message);
+                            throw new HL7Exception("Field not available - " + strValueFormat + " Error: " + ex.Message, null, ex);
                         }
                     }
                     else
@@ -458,7 +467,7 @@ namespace HL7lite
                     }
                     catch (Exception ex)
                     {
-                        throw new HL7Exception("Field not available - " + strValueFormat + " Error: " + ex.Message);
+                        throw new HL7Exception("Field not available - " + strValueFormat + " Error: " + ex.Message, null, ex);
                     }
                 }
                 else
@@ -498,7 +507,7 @@ namespace HL7lite
                     }
                     catch (Exception ex)
                     {
-                        throw new HL7Exception("Field not available - " + strValueFormat + " Error: " + ex.Message);
+                        throw new HL7Exception("Field not available - " + strValueFormat + " Error: " + ex.Message, null, ex);
                     }
                 }
                 else
@@ -540,7 +549,7 @@ namespace HL7lite
                     }
                     catch (Exception ex)
                     {
-                        throw new HL7Exception("Component not available - " + strValueFormat + " Error: " + ex.Message);
+                        throw new HL7Exception("Component not available - " + strValueFormat + " Error: " + ex.Message, null, ex);
                     }
                 }
                 else
@@ -579,21 +588,20 @@ namespace HL7lite
         /// <returns>True if added successfully, otherwise false</returns>
         public bool AddNewSegment(Segment newSegment)
         {
-            try
-            {
-                newSegment.SequenceNo = SegmentCount++;
+            if (newSegment == null)
+                throw new ArgumentNullException(nameof(newSegment));
 
-                if (!SegmentList.ContainsKey(newSegment.Name))
-                    SegmentList[newSegment.Name] = new List<Segment>();
+            if (newSegment.Name == null)
+                throw new HL7Exception("Unable to add new segment. Error - segment has no name");
 
-                SegmentList[newSegment.Name].Add(newSegment);
-                return true;
-            }
-            catch (Exception ex)
-            {
-                SegmentCount--;
-                throw new HL7Exception("Unable to add new segment. Error - " + ex.Message);
-            }
+            if (!SegmentList.TryGetValue(newSegment.Name, out List<Segment> list))
+                SegmentList[newSegment.Name] = list = new List<Segment>();
+
+            // Sequence numbers only grow, so a new segment always sorts after the existing ones
+            newSegment.SequenceNo = nextSequenceNo++;
+            list.Add(newSegment);
+            segmentCount++;
+            return true;
         }
 
         /// <summary>
@@ -618,13 +626,13 @@ namespace HL7lite
                 if (list.Count == 0)
                     SegmentList.Remove(segmentName); // 22-07-01 clean up empty list from dictionary
 
-                SegmentCount--;
+                segmentCount--;
 
                 return true;
             }
             catch (Exception ex)
             {
-                throw new HL7Exception("Unable to remove segment. Error - " + ex.Message);
+                throw new HL7Exception("Unable to remove segment. Error - " + ex.Message, null, ex);
             }
         }
 
@@ -660,6 +668,12 @@ namespace HL7lite
         {
                 var dateString = MessageHelper.LongDateWithFractionOfSecond(DateTime.Now);
                 var delim = this.Encoding.FieldDelimiter;
+
+                foreach (var value in new[] { sendingApplication, sendingFacility, receivingApplication, receivingFacility, security, messageType, messageControlID, processingID, version })
+                {
+                    if (value != null && value.IndexOfAny(new[] { delim, '\r', '\n' }) >= 0)
+                        throw new HL7Exception("MSH field values cannot contain the field separator or a line break", HL7Exception.INVALID_REQUEST);
+                }
 
                 string response = "MSH" + this.Encoding.AllDelimiters + delim + 
                     sendingApplication + delim + 
@@ -729,7 +743,7 @@ namespace HL7lite
                     .Append(dateString).Append(delim).Append(delim).Append("ACK").Append(delim).Append(this.MessageControlID).Append(delim)
                     .Append(this.ProcessingID).Append(delim).Append(this.Version).Append(this.Encoding.SegmentDelimiter);
                 
-                response.Append("MSA").Append(delim).Append(code).Append(delim).Append(this.MessageControlID).Append((isNack ? delim + errMsg : string.Empty)).Append(this.Encoding.SegmentDelimiter);
+                response.Append("MSA").Append(delim).Append(this.Encoding.Encode(code)).Append(delim).Append(this.MessageControlID).Append((isNack ? delim + this.Encoding.Encode(errMsg) : string.Empty)).Append(this.Encoding.SegmentDelimiter);
             }
             else
             {
@@ -754,9 +768,12 @@ namespace HL7lite
             var matches = System.Text.RegularExpressions.Regex.Matches(index, fieldRegex);
 
             if (matches.Count < 1)
-                throw new Exception("Invalid field index");
+                throw new HL7Exception("Invalid field index", HL7Exception.INVALID_REQUEST);
 
-            Int32.TryParse(matches[0].Groups[1].Value, out int fieldIndex);
+            if (!Int32.TryParse(matches[0].Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int fieldIndex) || fieldIndex < 1)
+                throw new HL7Exception("Invalid field index", HL7Exception.INVALID_REQUEST);
+
+            Limits.CheckPosition(fieldIndex, "Field");
             fieldIndex--;
 
             Field field = null;
@@ -796,9 +813,11 @@ namespace HL7lite
             var matches = System.Text.RegularExpressions.Regex.Matches(index, fieldRegex);
 
             if (matches.Count < 1)
-                throw new Exception("Invalid field index");
+                throw new HL7Exception("Invalid field index", HL7Exception.INVALID_REQUEST);
 
-            Int32.TryParse(matches[0].Groups[1].Value, out int fieldIndex);
+            if (!Int32.TryParse(matches[0].Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int fieldIndex) || fieldIndex < 1)
+                throw new HL7Exception("Invalid field index", HL7Exception.INVALID_REQUEST);
+
             fieldIndex--;
 
             if (matches[0].Length > 3)
@@ -832,6 +851,10 @@ namespace HL7lite
             {
                 if (!string.IsNullOrEmpty(HL7Message))
                 {
+                    // A byte order mark is not part of the message
+                    if (HL7Message[0] == '\uFEFF')
+                        HL7Message = HL7Message.Substring(1);
+
                     // Check message length - MSH+Delimeters+12Fields in MSH
                     if (HL7Message.Length < 20)
                     {
@@ -839,7 +862,7 @@ namespace HL7lite
                     }
 
                     // Check if message starts with header segment
-                    if (!HL7Message.StartsWith("MSH"))
+                    if (!HL7Message.StartsWith("MSH", StringComparison.Ordinal))
                     {
                         throw new HL7Exception("MSH segment not found at the beggining of the message", HL7Exception.BAD_MESSAGE);
                     }
@@ -851,13 +874,17 @@ namespace HL7lite
                     char fourthCharMSH = HL7Message[3];
                     this.allSegments = MessageHelper.SplitMessage(HL7Message);
 
+                    int segmentNumber = 0;
+
                     foreach (string strSegment in this.allSegments)
                     {
+                        segmentNumber++;
+
                         if (string.IsNullOrWhiteSpace(strSegment))
                             continue;
 
                         if (strSegment.Length < 3)
-                            throw new HL7Exception($"Invalid segment line '{strSegment}'", HL7Exception.SEGMENT_TOO_SHORT);
+                            throw new HL7Exception($"Invalid segment line (segment {segmentNumber}, {strSegment.Length} characters)", HL7Exception.SEGMENT_TOO_SHORT);
 
 
                         string segmentName = strSegment.Substring(0, 3);
@@ -865,12 +892,12 @@ namespace HL7lite
 
                         if (!isValidSegmentName)
                         {
-                            throw new HL7Exception("Invalid segment name found: " + strSegment, HL7Exception.BAD_MESSAGE);
+                            throw new HL7Exception($"Invalid segment name found (segment {segmentNumber})", HL7Exception.BAD_MESSAGE);
                         }
 
                         if (strSegment.Length > 3 && fourthCharMSH != strSegment[3])
                         {
-                            throw new HL7Exception("Invalid segment found: " + strSegment, HL7Exception.BAD_MESSAGE);
+                            throw new HL7Exception($"Invalid segment found (segment {segmentNumber}, name {segmentName}): field separator differs from MSH", HL7Exception.BAD_MESSAGE);
                         }
                     }
 
@@ -928,7 +955,7 @@ namespace HL7lite
                     }
                     catch (System.IndexOutOfRangeException e)
                     {
-                        throw new HL7Exception("Can't find message structure (MSH.9.3) - " + e.Message, HL7Exception.UNSUPPORTED_MESSAGE_TYPE);
+                        throw new HL7Exception("Can't find message structure (MSH.9.3) - " + e.Message, HL7Exception.UNSUPPORTED_MESSAGE_TYPE, e);
                     }
 
                     try
@@ -940,7 +967,7 @@ namespace HL7lite
                     }
                     catch (Exception ex)
                     {
-                        throw new HL7Exception("Error occured while accessing MSH.10 - " + ex.Message, HL7Exception.REQUIRED_FIELD_MISSING);
+                        throw new HL7Exception("Error occured while accessing MSH.10 - " + ex.Message, HL7Exception.REQUIRED_FIELD_MISSING, ex);
                     }
 
                     try
@@ -952,7 +979,7 @@ namespace HL7lite
                     }
                     catch (Exception ex)
                     {
-                        throw new HL7Exception("Error occured while accessing MSH.11 - " + ex.Message, HL7Exception.REQUIRED_FIELD_MISSING);
+                        throw new HL7Exception("Error occured while accessing MSH.11 - " + ex.Message, HL7Exception.REQUIRED_FIELD_MISSING, ex);
                     }
                 }
                 else
@@ -964,7 +991,7 @@ namespace HL7lite
             }
             catch (Exception ex)
             {
-                throw new HL7Exception("Failed to validate the message with error - " + ex.Message, HL7Exception.BAD_MESSAGE);
+                throw new HL7Exception("Failed to validate the message with error - " + ex.Message, HL7Exception.BAD_MESSAGE, ex);
             }
         }
 

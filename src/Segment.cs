@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +10,7 @@ namespace HL7lite
     public class Segment : MessageElement
     {
         internal ElementCollection<Field> FieldList { get; set; }
-        internal short SequenceNo { get; set; }
+        internal int SequenceNo { get; set; }
                 
         public string Name { get; set; }
 
@@ -41,7 +41,7 @@ namespace HL7lite
                 if (Name == "MSH" && i == 0)
                     field.IsDelimiters = true; // special case
 
-                field.Value = strField;
+                SetChildValue(field, strField);
                 this.FieldList.Add(field);
             }
 
@@ -60,7 +60,7 @@ namespace HL7lite
             var newSegment = new Segment(this.Name, this.Encoding);
             // Use SerializeValue() to ensure we get the full segment content,
             // including fields that were set via fluent API but not yet serialized
-            newSegment.Value = this.SerializeValue(); 
+            newSegment.SetParsedValue(this.SerializeValue());
 
             return newSegment;        
         }
@@ -88,6 +88,11 @@ namespace HL7lite
 
         public Field EnsureField(int position, int repetition = 1)
         {
+            if (position < 1)
+                throw new HL7Exception($"Invalid field index ({position} < 1)", HL7Exception.INVALID_REQUEST);
+
+            Limits.CheckPosition(position, "Field");
+
             position--; // position is one based but FieldList[] zero based
   
 
@@ -129,7 +134,7 @@ namespace HL7lite
             }
             catch (Exception ex)
             {
-                throw new HL7Exception("Unable to add new field in segment " + this.Name + " Error - " + ex.Message);
+                throw new HL7Exception("Unable to add new field in segment " + this.Name + " Error - " + ex.Message, null, ex);
             }
         }
 
@@ -156,7 +161,7 @@ namespace HL7lite
             }
             catch (Exception ex)
             {
-                throw new HL7Exception("Field not available Error - " + ex.Message);
+                throw new HL7Exception("Field not available Error - " + ex.Message, null, ex);
             }
         }
 
@@ -219,7 +224,7 @@ namespace HL7lite
                 {
                     indexCom++;
                     if (com.SubComponentList.Count > 0)
-                        strMessage.Append(string.Join(Encoding.SubComponentDelimiter.ToString(), com.SubComponentList.Select(sc => Encoding.Encode(sc.Value))));
+                        strMessage.Append(string.Join(Encoding.SubComponentDelimiter.ToString(), com.SubComponentList.Select(sc => sc.SerializeValue())));
                     else
                         strMessage.Append(Encoding.Encode(com.Value));
 

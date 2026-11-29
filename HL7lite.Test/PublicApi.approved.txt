@@ -292,6 +292,7 @@ HL7lite.HL7Encoding: public System.Void EvaluateSegmentDelimiter(System.String m
 HL7lite.HL7Exception: property System.String ErrorCode { public get; public set; }
 HL7lite.HL7Exception: public .ctor(System.String message)
 HL7lite.HL7Exception: public .ctor(System.String message, System.String Code)
+HL7lite.HL7Exception: public .ctor(System.String message, System.String code, System.Exception innerException)
 HL7lite.HL7Exception: public const System.String BAD_MESSAGE = Validation Error - Bad Message
 HL7lite.HL7Exception: public const System.String INVALID_REQUEST = Validation Error - Request Format Not Valid
 HL7lite.HL7Exception: public const System.String PARSING_ERROR = Parsing Error

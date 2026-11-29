@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,6 +6,19 @@ using System.Text;
 
 namespace HL7lite
 {
+    internal static class Limits
+    {
+        // Upper bound for positions that create elements (fields, repetitions, components,
+        // subcomponents). Guards against unbounded allocation from an index in a path.
+        internal const int MaxElementPosition = 10000;
+
+        internal static void CheckPosition(int position, string what)
+        {
+            if (position > MaxElementPosition)
+                throw new HL7Exception($"{what} index {position} exceeds the maximum of {MaxElementPosition}", HL7Exception.INVALID_REQUEST);
+        }
+    }
+
     internal class ElementCollection<T> : List<T> where T : MessageElement, new()
     {
         /// <summary>
@@ -46,6 +59,8 @@ namespace HL7lite
         {
             if (position < 1)
                 throw new HL7Exception("Element position must be greater than or equal to 1");
+
+            Limits.CheckPosition(position, "Element");
 
             int listCount = base.Count;
             position = position - 1;

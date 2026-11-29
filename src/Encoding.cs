@@ -163,24 +163,21 @@ namespace HL7lite
                     continue;
                 }
 
-                i++;
-                int li = encodedValue.IndexOf(this.EscapeCharacter, i);
+                int li = encodedValue.IndexOf(this.EscapeCharacter, i + 1);
 
                 if (li == -1)
                 {
-                    // throw new HL7Exception("Invalid escape sequence in HL7 string");
-                    result.Append(this.EscapeCharacter);
-                    result.Append(encodedValue[i]);
+                    // Unterminated escape sequence: the escape character is literal text
+                    result.Append(c);
                     continue;
                 }
-                
 
-                string seq = encodedValue.Substring(i, li-i);
+                string seq = encodedValue.Substring(i + 1, li - i - 1);
                 i = li;
 
                 if (seq.Length == 0)
                     continue;
-            
+
                 switch (seq)
                 {
                     case "H": // Start higlighting
@@ -208,15 +205,34 @@ namespace HL7lite
                         result.Append("<BR>");
                         break;
                     default:
-                        if (seq.StartsWith("X"))
-                            result.Append(((char)int.Parse(seq.Substring(1), NumberStyles.AllowHexSpecifier)));
-                        else
-                            result.Append(seq);
+                        // Hex data decodes to one character per byte; anything else (formatting
+                        // commands, locally defined sequences, malformed hex) is kept verbatim
+                        if (!TryDecodeHex(seq, result))
+                            result.Append(this.EscapeCharacter).Append(seq).Append(this.EscapeCharacter);
                         break;
                 }
             }
 
             return result.ToString();
+        }
+
+        private static bool TryDecodeHex(string seq, StringBuilder result)
+        {
+            if (seq[0] != 'X' || seq.Length < 3 || seq.Length % 2 == 0)
+                return false;
+
+            var decoded = new char[(seq.Length - 1) / 2];
+
+            for (int i = 0; i < decoded.Length; i++)
+            {
+                if (!byte.TryParse(seq.Substring(1 + i * 2, 2), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out byte value))
+                    return false;
+
+                decoded[i] = (char)value;
+            }
+
+            result.Append(decoded);
+            return true;
         }
     }
 }

@@ -6,8 +6,13 @@ is_global = true
 # Enforced on top of the recommended set
 dotnet_diagnostic.CA1304.severity = warning
 dotnet_diagnostic.CA2100.severity = warning
+dotnet_diagnostic.CA1310.severity = warning
+dotnet_diagnostic.CA2200.severity = warning
+dotnet_diagnostic.CA2201.severity = warning
 
 # Permanent exceptions: fixing these would break the frozen public API
 dotnet_diagnostic.CA1707.severity = none
 dotnet_diagnostic.CA1002.severity = none
 dotnet_diagnostic.CA1720.severity = none
+# HL7Exception(string, Exception) would make existing calls with a null error code ambiguous
+dotnet_diagnostic.CA1032.severity = none

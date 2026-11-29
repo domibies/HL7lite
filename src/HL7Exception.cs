@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
 
@@ -23,6 +23,11 @@ namespace HL7lite
         public HL7Exception(string message, string Code) : base(message)
         {
             ErrorCode = Code;
+        }
+
+        public HL7Exception(string message, string code, Exception innerException) : base(message, innerException)
+        {
+            ErrorCode = code;
         }
 
         public override string ToString()

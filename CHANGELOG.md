@@ -2,6 +2,26 @@
 
 ## [Unreleased]
 
+### Fixed
+- Escape sequences: a field ending in the escape character no longer fails; `\Xhh..\` decodes one character per byte; invalid hex, formatting commands (`\.sp\`) and locally defined sequences (`\Z..\`) are kept verbatim instead of losing their escape characters.
+- Parsed content serializes exactly as received, so messages with non-standard escape sequences now parse and round-trip.
+- Timestamps written by the library always use the Gregorian calendar, regardless of the current culture.
+- `MessageHelper.ParseDateTime` returns the correct offset for negative time zones with minutes (`-0530` is -05:30, was -04:30).
+- Messages with more than 32,767 segments parse. `SegmentCount` is capped at 32,767.
+- A segment added after a removal is always placed last.
+- `MessageHelper.ExtractMessages` runs in linear time.
+- A leading byte order mark is ignored when parsing.
+- `new Field().Value`, `new Message().GetHashCode()` and `ParseDateTime(null)` no longer throw `NullReferenceException` / `ArgumentNullException`.
+
+### Security
+- `GetNACK` encodes the acknowledgement code and error text, so they cannot add fields or segments.
+- `AddSegmentMSH` rejects values containing the field separator or a line break.
+- Field, repetition, component and subcomponent positions that create elements are limited to 10,000; larger or non-numeric positions throw `HL7Exception` instead of allocating or throwing `ArgumentOutOfRangeException`.
+- Validation errors no longer include segment content; they report the segment number instead.
+
+### Added
+- `HL7Exception(string message, string code, Exception innerException)`. Wrapped failures now carry the original exception as `InnerException`.
+
 ### Changed
 - Target frameworks are now `netstandard2.0` and `net462`. The `netstandard1.3` and `netstandard1.6` targets are dropped; .NET Framework 4.6.1 and later keep working, .NET Framework 4.6 and .NET Core 1.x are no longer supported.
 - The package now ships SourceLink information and a symbol package.

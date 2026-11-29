@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -35,17 +35,32 @@ namespace HL7lite
 
         public static string LongDateWithFractionOfSecond(DateTime dt)
         {
-            return dt.ToString("yyyyMMddHHmmss.FFFF");
+            return dt.ToString("yyyyMMddHHmmss.FFFF", CultureInfo.InvariantCulture);
         }
 
         public static string[] ExtractMessages(string messages)
         {
-            var expr = "\x0B(.*?)\x1C\x0D";
-            var matches = Regex.Matches(messages, expr, RegexOptions.Singleline);
-            var list = new List<string>();
+            if (messages == null)
+                throw new ArgumentNullException(nameof(messages));
 
-            foreach (Match m in matches)
-                list.Add(m.Groups[1].Value);
+            // MLLP frame: <VT> message <FS><CR>
+            const string endOfBlock = "\x1C\x0D";
+            var list = new List<string>();
+            int position = 0;
+
+            while (position < messages.Length)
+            {
+                int start = messages.IndexOf('\x0B', position);
+                if (start < 0)
+                    break;
+
+                int end = messages.IndexOf(endOfBlock, start + 1, StringComparison.Ordinal);
+                if (end < 0)
+                    break;
+
+                list.Add(messages.Substring(start + 1, end - start - 1));
+                position = end + endOfBlock.Length;
+            }
 
             return list.ToArray();
         }
@@ -59,15 +74,19 @@ namespace HL7lite
         {
             offset = TimeSpan.Zero;
             var expr = @"^\s*((?:19|20)[0-9]{2})(?:(1[0-2]|0[1-9])(?:(3[0-1]|[1-2][0-9]|0[1-9])(?:([0-1][0-9]|2[0-3])(?:([0-5][0-9])(?:([0-5][0-9](?:\.[0-9]{1,4})?)?)?)?)?)?)?(?:([+-][0-1][0-9]|[+-]2[0-3])([0-5][0-9]))?\s*$";
-            var matches = Regex.Matches(dateTimeString, expr, RegexOptions.Singleline);
 
             try
             {
+                if (dateTimeString == null)
+                    throw new FormatException("Invalid date format");
+
+                var matches = Regex.Matches(dateTimeString, expr, RegexOptions.Singleline);
+
                 if (matches.Count != 1)
                     throw new FormatException("Invalid date format");
 
                 var groups = matches[0].Groups;
-                int year = int.Parse(groups[1].Value);
+                int year = int.Parse(groups[1].Value, CultureInfo.InvariantCulture);
                 int month = groups[2].Success ? int.Parse(groups[2].Value, CultureInfo.InvariantCulture) : 1;
                 int day = groups[3].Success ? int.Parse(groups[3].Value, CultureInfo.InvariantCulture) : 1;
                 int hours = groups[4].Success ? int.Parse(groups[4].Value, CultureInfo.InvariantCulture) : 0;
@@ -79,6 +98,8 @@ namespace HL7lite
 
                 int tzh = groups[7].Success ? int.Parse(groups[7].Value, CultureInfo.InvariantCulture) : 0;
                 int tzm = groups[8].Success ? int.Parse(groups[8].Value, CultureInfo.InvariantCulture) : 0;
+                if (groups[7].Success && groups[7].Value[0] == '-')
+                    tzm = -tzm;
                 offset = new TimeSpan(tzh, tzm, 0);
 
                 return new DateTime(year, month, day, hours, mins, secs, msecs);
@@ -100,6 +121,9 @@ namespace HL7lite
         /// <returns>MLLP escaped byte array</returns>
         public static byte[] GetMLLP(string message, Encoding encoding = null)
         {
+            if (message == null)
+                throw new ArgumentNullException(nameof(message));
+
             if (encoding == null)
                 encoding = Encoding.UTF8;
             

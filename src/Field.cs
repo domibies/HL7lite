@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -56,7 +56,8 @@ namespace HL7lite
 
                 for (int index = 0; index < individualFields.Count; index++)
                 {
-                    Field field = new Field(individualFields[index], this.Encoding);
+                    Field field = new Field(this.Encoding);
+                    SetChildValue(field, individualFields[index]);
                     _RepetitionList.Add(field);
                 }
             }
@@ -69,7 +70,7 @@ namespace HL7lite
                 foreach (string strComponent in allComponents)
                 {
                     Component component = new Component(this.Encoding);
-                    component.Value = strComponent;
+                    SetChildValue(component, strComponent);
                     this.ComponentList.Add(component);
                 }
 
@@ -97,6 +98,8 @@ namespace HL7lite
 
         public Field EnsureRepetition(int position = 1) // position '1' : means no repetition needed
         {
+            Limits.CheckPosition(position, "Repetition");
+
             if (HasRepetitions)
             {
                 while (this.RepetitionList.Count < position)
@@ -208,7 +211,7 @@ namespace HL7lite
             }
             catch (Exception ex)
             {
-                throw new HL7Exception("Unable to add new component Error - " + ex.Message);
+                throw new HL7Exception("Unable to add new component Error - " + ex.Message, null, ex);
             }
         }
 
@@ -221,7 +224,7 @@ namespace HL7lite
             }
             catch (Exception ex)
             {
-                throw new HL7Exception("Unable to add new component Error - " + ex.Message);
+                throw new HL7Exception("Unable to add new component Error - " + ex.Message, null, ex);
             }
         }
 
@@ -235,7 +238,7 @@ namespace HL7lite
             }
             catch (Exception ex)
             {
-                throw new HL7Exception("Component not available Error - " + ex.Message);
+                throw new HL7Exception("Component not available Error - " + ex.Message, null, ex);
             }
         }
 
@@ -267,7 +270,7 @@ namespace HL7lite
             }
             catch (Exception ex)
             {
-                throw new HL7Exception($"Repetitions({repetitionNumber+1}) not available Error-" + ex.Message);
+                throw new HL7Exception($"Repetitions({repetitionNumber+1}) not available Error-" + ex.Message, null, ex);
             }
         }
 
@@ -287,7 +290,7 @@ namespace HL7lite
             }
             catch (Exception ex)
             {
-                throw new HL7Exception("Error removing trailing components - " + ex.Message);
+                throw new HL7Exception("Error removing trailing components - " + ex.Message, null, ex);
             }
         }
 

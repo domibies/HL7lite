@@ -346,7 +346,7 @@ namespace HL7lite.Test
             var date = MessageHelper.ParseDateTime("20151231234500.1234-2358", out offset).Value;
             // Assert.Equal(0, d
             Assert.Equal(date, new DateTime(2015, 12, 31, 23, 45, 00, 123));
-            Assert.Equal(offset, new TimeSpan(-23, 58, 0));
+            Assert.Equal(-new TimeSpan(23, 58, 0), offset); // -23:58; this used to assert -22:02, the result of a sign error
         }
 
         [Fact]

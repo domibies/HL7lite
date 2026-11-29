@@ -50,7 +50,9 @@ namespace HL7lite
 
             foreach (string strSubComponent in allSubComponents)
             {
-                SubComponent subComponent = new SubComponent(this.Encoding.Decode(strSubComponent), this.Encoding);
+                SubComponent subComponent = this.isDelimiter || !this.IsParsing
+                    ? new SubComponent(this.isDelimiter ? strSubComponent : this.Encoding.Decode(strSubComponent), this.Encoding)
+                    : new SubComponent(this.Encoding.Decode(strSubComponent), strSubComponent, this.Encoding);
                 SubComponentList.Add(subComponent);
             }
         }
@@ -78,7 +80,7 @@ namespace HL7lite
             }
             catch (Exception ex)
             {
-                throw new HL7Exception("Unable to add new subcomponent Error - " + ex.Message);
+                throw new HL7Exception("Unable to add new subcomponent Error - " + ex.Message, null, ex);
             }
         }
 
@@ -92,7 +94,7 @@ namespace HL7lite
             }
             catch (Exception ex)
             {
-                throw new HL7Exception("SubComponent not available Error-" + ex.Message);
+                throw new HL7Exception("SubComponent not available Error-" + ex.Message, null, ex);
             }
         }
 
