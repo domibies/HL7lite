@@ -32,15 +32,18 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
       with:
-        dotnet-version: 8.0.x
+        global-json-file: global.json
     - name: Restore
       run: dotnet restore
     # Analyzer findings and compiler warnings are errors (Directory.Build.props)
     - name: Build
       run: dotnet build --configuration Release --no-restore
-    # On Windows this also runs the suite on .NET Framework 4.8
     - name: Test
-      run: dotnet test --configuration Release --no-build --collect:"XPlat Code Coverage" --results-directory ./coverage
+      run: dotnet test --configuration Release --no-build --framework net8.0 --collect:"XPlat Code Coverage" --results-directory ./coverage
+    # No coverage here: instrumenting the strong-named assembly invalidates its signature on .NET Framework
+    - name: Test on .NET Framework 4.8
+      if: matrix.os == 'windows-latest'
+      run: dotnet test --configuration Release --no-build --framework net48
     - name: Coverage threshold
       if: matrix.os == 'ubuntu-latest'
       shell: bash
