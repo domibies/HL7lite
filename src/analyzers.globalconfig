@@ -1,0 +1,13 @@
+is_global = true
+
+# Library analyzer rules. Warnings are errors (Directory.Build.props).
+# Rules with existing violations are listed in analyzers.ratchet.globalconfig instead.
+
+# Enforced on top of the recommended set
+dotnet_diagnostic.CA1304.severity = warning
+dotnet_diagnostic.CA2100.severity = warning
+
+# Permanent exceptions: fixing these would break the frozen public API
+dotnet_diagnostic.CA1707.severity = none
+dotnet_diagnostic.CA1002.severity = none
+dotnet_diagnostic.CA1720.severity = none

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- Target frameworks are now `netstandard2.0` and `net462`. The `netstandard1.3` and `netstandard1.6` targets are dropped; .NET Framework 4.6.1 and later keep working, .NET Framework 4.6 and .NET Core 1.x are no longer supported.
+- The package now ships SourceLink information and a symbol package.
+
 ## [2.0.0-rc.1] - 2025-07-23
 
 ### Added

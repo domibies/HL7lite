@@ -24,48 +24,4 @@ end_of_line = unset
 insert_final_newline = unset
 trim_trailing_whitespace = unset
 
-# ---------------------------------------------------------------------------
-# Library code. Warnings are errors (Directory.Build.props).
-# ---------------------------------------------------------------------------
-[src/**.cs]
-
-# Rules enforced on top of the recommended set
-dotnet_diagnostic.CA1031.severity = warning   # no catch-all
-dotnet_diagnostic.CA1032.severity = warning   # standard exception constructors
-dotnet_diagnostic.CA1062.severity = warning   # validate arguments of public methods
-dotnet_diagnostic.CA1304.severity = warning   # culture
-dotnet_diagnostic.CA1305.severity = warning   # culture
-dotnet_diagnostic.CA1307.severity = warning   # string comparison
-dotnet_diagnostic.CA1309.severity = warning   # ordinal comparison
-dotnet_diagnostic.CA1310.severity = warning   # ordinal comparison
-dotnet_diagnostic.CA1820.severity = warning   # string emptiness
-dotnet_diagnostic.CA2200.severity = warning   # rethrow keeps the stack
-dotnet_diagnostic.CA2201.severity = warning   # no reserved exception types
-
-# Permanent exceptions: fixing these would break the frozen public API
-dotnet_diagnostic.CA1707.severity = none      # HL7Exception.BAD_MESSAGE and friends
-dotnet_diagnostic.CA1002.severity = none      # List<T> in 1.x signatures
-dotnet_diagnostic.CA1720.severity = none      # identifiers containing type names
-
-# Ratchet: existing violations (count), downgraded until the phase that fixes them.
-# Remove a line when its count reaches zero; never add one.
-dotnet_diagnostic.CA1031.severity = suggestion   # 15  phases 3-4: catch-all blocks
-dotnet_diagnostic.CA1032.severity = suggestion   #  2  phase 3: HL7Exception constructors
-dotnet_diagnostic.CA1062.severity = suggestion   # 13  phase 3: argument validation
-dotnet_diagnostic.CA1305.severity = suggestion   #  5  phase 3: invariant culture
-dotnet_diagnostic.CA1307.severity = suggestion   #  3  phase 3
-dotnet_diagnostic.CA1309.severity = suggestion   #  3  phase 3
-dotnet_diagnostic.CA1310.severity = suggestion   #  2  phase 3
-dotnet_diagnostic.CA1820.severity = suggestion   # 11  phase 5
-dotnet_diagnostic.CA2200.severity = suggestion   #  1  phase 3: throw ex
-dotnet_diagnostic.CA2201.severity = suggestion   #  2  phase 3: throw new Exception
-dotnet_diagnostic.CA1806.severity = suggestion   # 12  phase 3: ignored TryParse results
-dotnet_diagnostic.CA1854.severity = suggestion   # 24  phase 5: double dictionary lookups
-dotnet_diagnostic.CA1805.severity = suggestion   #  9  phase 5
-dotnet_diagnostic.CA1834.severity = suggestion   #  8  phase 5
-dotnet_diagnostic.CA1861.severity = suggestion   #  6  phase 5
-dotnet_diagnostic.CA1852.severity = suggestion   #  4  phase 6: seal internal types
-dotnet_diagnostic.CA1822.severity = suggestion   #  4  phase 5
-dotnet_diagnostic.CA1829.severity = suggestion   #  3  phase 5
-dotnet_diagnostic.CA1853.severity = suggestion   #  2  phase 5
-dotnet_diagnostic.CA1051.severity = suggestion   #  3  phase 6: visible instance fields
+# Analyzer severities for the library live in src/analyzers*.globalconfig

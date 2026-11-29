@@ -1,0 +1,28 @@
+{
+  "rules": {
+    "CA1031": "swallowed-exception", "CA2200": "swallowed-exception", "CA2201": "swallowed-exception", "CA1032": "swallowed-exception",
+    "bare-catch": "swallowed-exception",
+    "CA1304": "culture", "CA1305": "culture", "CA1307": "culture", "CA1309": "culture", "CA1310": "culture", "CA1311": "culture",
+    "current-time": "hidden-input",
+    "CA1062": "unvalidated-input", "CA1806": "ignored-result",
+    "CA1854": "redundant-work", "CA1853": "redundant-work", "CA1829": "redundant-work", "CA1834": "redundant-work", "CA1861": "redundant-work",
+    "CA1820": "redundant-work", "CA1805": "redundant-work", "CA1822": "redundant-work",
+    "CA1051": "leaky-surface", "CA1852": "leaky-surface", "public-surface": "frozen-api", "member-hiding": "member-hiding",
+    "suppression": "suppressed-warning", "debug-output": "data-leak", "message-in-exception": "data-leak",
+    "compile-error": "does-not-compile"
+  },
+  "smells": {
+    "swallowed-exception": "Swallowed or flattened exception. Catch the specific exception you expect. When wrapping, pass the original as InnerException and keep the error code. Use `throw;`, never `throw ex;`. Accessors that must not throw should return the empty result from a narrow catch, not from `catch { }` around the whole method.",
+    "culture": "Culture-dependent text handling. HL7 is a wire format: use CultureInfo.InvariantCulture for every Parse/ToString/Format and StringComparison.Ordinal for every comparison, StartsWith, IndexOf and Contains. Add a test that runs under th-TH or tr-TR if this code formats dates or numbers.",
+    "hidden-input": "Hidden dependency on the clock. DateTime.Now/UtcNow makes the result untestable and time-zone dependent. Take the timestamp as a parameter or through one internal clock seam, and say in the docs whether it is local or UTC.",
+    "unvalidated-input": "Public method trusts its arguments. Validate at the boundary: null checks with ArgumentNullException, and an upper bound on every index that can come from message or path text. Do not push the check down into a private helper where a second caller will bypass it.",
+    "ignored-result": "Ignored result. A TryParse whose bool is dropped silently turns bad input into 0. Handle the false branch explicitly: reject the input or return the empty result.",
+    "redundant-work": "Redundant work. Fix it the way the analyzer message says (TryGetValue instead of ContainsKey plus indexer, Append(char), static readonly arrays, .Count instead of Count()). Keep behaviour identical and do not restructure beyond the flagged lines.",
+    "leaky-surface": "More surface than needed. Fields are private; expose state through members. New types are internal and sealed unless there is an approved reason. Anything visible outside the assembly is frozen at 2.0.",
+    "frozen-api": "This edit adds or changes a public or protected member. The public API is frozen: stop and get the maintainer's approval before continuing, then regenerate HL7lite.Test/PublicApi.approved.txt with HL7LITE_UPDATE_API=1. Existing members may be marked [Obsolete] but never removed or renamed. If the member does not need to be public, make it internal.",
+    "member-hiding": "Member hidden with `new`. Hiding breaks polymorphism: callers holding the base type get different behaviour. Make the base member virtual and override it, or give the member a different name.",
+    "suppressed-warning": "Suppressed diagnostic. Fix the cause instead. If a suppression is truly required, scope it to the single member and state the reason in the Justification.",
+    "data-leak": "Possible patient data leak. HL7 messages carry patient data: never write field or segment content to exceptions, Debug, Trace or Console. Report position and kind only (segment name, field index, length).",
+    "does-not-compile": "The library no longer compiles after this edit. Fix the build before making further changes. Remember the language level is C# 7.3 and both netstandard2.0 and net462 must build."
+  }
+}

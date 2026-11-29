@@ -46,6 +46,12 @@ HL7lite is a lightweight HL7 2.x parser: the legacy `Message` API plus the Fluen
 - Indexing: HL7 elements are 1-based (fields, components, subcomponents, repetitions); LINQ-style collections are 0-based.
 - Fluent design: accessors return empty values instead of throwing on missing data; `Set()` encodes delimiters; `SetRaw()` validates them; `.Raw` is wire format, `.ToString()` is display format.
 
+## Quality gates
+
+- Warnings are errors. Analyzer rules are in `src/analyzers.globalconfig`; `src/analyzers.ratchet.globalconfig` lists rules with existing violations and may only shrink.
+- A habit hook (`.claude/hooks/habit-hook.py`) checks the changed lines of every edited library file against the strict rule set and returns guidance per smell. Act on the guidance; do not silence the rule.
+- CI also enforces a coverage threshold, the public API baseline (`HL7lite.Test/PublicApi.approved.txt`) and binary compatibility with the 1.2.0 package.
+
 ## Documentation
 
 - XML docs: a one-line summary; parameters only when non-obvious; no long examples.
